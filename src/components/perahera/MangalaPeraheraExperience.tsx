@@ -23,7 +23,6 @@ import { OpeningGate } from "./OpeningGate";
 import { PeraheraParade } from "./PeraheraParade";
 import { StoryCoinIcon, WoodMedallion } from "./WoodMedallion";
 import { EventPlank } from "./EventPlank";
-import { GalleryCarousel } from "./GalleryCarousel";
 import {
   FloatingAudioToggle,
   type AudioControllerHandle,
@@ -578,114 +577,11 @@ export function MangalaPeraheraExperience() {
           </div>
         </LiyawelFrame>
 
-        {/* ---------------------------------------------------------
-            6. DRESS CODE — 5 Silk Swatches + Ves Dancer Woodcut
-            --------------------------------------------------------- */}
-        <LiyawelFrame id="dresscode" variant="cream">
-          <div className="text-center">
-            <LotusCrest color="#85061F" />
-            <p
-              className={`mt-3 text-[#85061F] ${
-                isSi
-                  ? "font-si-body text-[12px]"
-                  : "font-marcellus text-[10.5px] tracking-[0.26em] uppercase"
-              }`}
-            >
-              {ui.whatToWear[locale]}
-            </p>
-            <h2
-              className={`mt-1 text-[#6E071B] ${
-                isSi
-                  ? "font-si-display text-[30px] font-bold"
-                  : "font-pinyon text-[44px] leading-tight"
-              }`}
-            >
-              {ui.dressCodeTitle[locale]}
-            </h2>
-            <p
-              className={`mt-1 font-medium text-[#3A1410] ${
-                isSi
-                  ? "font-si-display text-[17px]"
-                  : "font-marcellus text-[14px] tracking-[0.14em] uppercase"
-              }`}
-            >
-              {PERAHERA_WEDDING.dressCode.heading[locale]}
-            </p>
-            <p
-              className={`mx-auto mt-2.5 max-w-[280px] text-[#3A1410]/85 ${
-                isSi
-                  ? "font-si-body text-[13.5px] leading-[1.6]"
-                  : "font-garamond text-[15.5px] leading-[1.45]"
-              }`}
-            >
-              {PERAHERA_WEDDING.dressCode.note[locale]}
-            </p>
-
-            {/* 5 Circular silk swatches */}
-            <div className="mt-5 flex items-start justify-center gap-3">
-              {PERAHERA_WEDDING.dressCode.swatches.map((s) => (
-                <div key={s.hex} className="flex flex-col items-center gap-1.5">
-                  <span
-                    className="h-9 w-9 rounded-full border border-[#6E071B]/30 shadow-[0_4px_10px_rgba(58,20,16,0.2)]"
-                    style={{ backgroundColor: s.hex }}
-                    title={s.name[locale]}
-                  />
-                  <span
-                    className={`max-w-[60px] text-center leading-tight text-[#3A1410]/80 ${
-                      isSi
-                        ? "font-si-body text-[9.5px]"
-                        : "font-marcellus text-[8px] tracking-[0.04em] uppercase"
-                    }`}
-                  >
-                    {s.name[locale]}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            {/* Decorative Ves Dancer woodcut */}
-            <div className="mt-5 flex justify-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/perahera/dancer.webp"
-                alt="Traditional Kandyan Ves dancer"
-                className="h-24 w-auto object-contain mp-wood-drop mp-step-dance"
-              />
-            </div>
-          </div>
-        </LiyawelFrame>
+        {/* Living Perahera divider motif */}
+        <PeraheraParade variant="divider" className="-my-3 opacity-95" />
 
         {/* ---------------------------------------------------------
-            7. PHOTO GALLERY — Matted Polaroid Carousel (Maroon)
-            --------------------------------------------------------- */}
-        <LiyawelFrame id="gallery" variant="maroon">
-          <div className="text-center">
-            <LotusCrest color="#E5C48E" />
-            <p
-              className={`mt-3 text-[#E5C48E] ${
-                isSi
-                  ? "font-si-body text-[12px]"
-                  : "font-marcellus text-[10.5px] tracking-[0.26em] uppercase"
-              }`}
-            >
-              {ui.momentsTreasure[locale]}
-            </p>
-            <h2
-              className={`mt-1 mb-6 text-[#F6E7C8] ${
-                isSi
-                  ? "font-si-display text-[30px] font-bold"
-                  : "font-pinyon text-[46px] leading-tight"
-              }`}
-            >
-              {ui.photoGallery[locale]}
-            </h2>
-          </div>
-
-          <GalleryCarousel photos={PERAHERA_WEDDING.gallery} locale={locale} />
-        </LiyawelFrame>
-
-        {/* ---------------------------------------------------------
-            8. VENUE — Hotel Yapahuwa Paradise + Google Maps (Cream)
+            6. VENUE — Hotel Yapahuwa Paradise + Google Maps (Cream)
             --------------------------------------------------------- */}
         <LiyawelFrame id="venue" variant="cream">
           <div className="text-center">
