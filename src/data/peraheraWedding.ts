@@ -69,10 +69,10 @@ export const PERAHERA_WEDDING = {
   /** WhatsApp RSVP target (digits only with country code, no +) */
   whatsappNumber: "94770003344",
 
-  /** Background soundtrack — Gajaga Wannama (YouTube ID) or optional direct MP3 path.
+  /** Background soundtrack — "Kula Gedarin Dumbara Kanduwetiye" (Bandula Wijeweera).
    *  If `audioUrl` is set, the local/hosted MP3 is used; otherwise `youtubeAudioId` plays seamlessly. */
   audioUrl: "",
-  youtubeAudioId: "QFi4C1EO1NA",
+  youtubeAudioId: "06aEsz1aYo0",
 
   /** Wedding Date & Nekath Timestamp (Sri Lanka Standard Time +05:30) */
   targetIso: "2027-08-14T09:42:00+05:30",

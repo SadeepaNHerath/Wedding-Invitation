@@ -156,112 +156,352 @@ body {
 }
 
 /* =========================================================
-   SIGNATURE MANGALA PERAHERA LIVING MOTION
+   SIGNATURE MANGALA PERAHERA LIVING MOTION (FORWARD MARCH!)
    ========================================================= */
-@keyframes mpParadeScroll {
+@keyframes mpParadeScrollForward {
   0% {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(-50%, 0, 0);
   }
   100% {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(0%, 0, 0);
   }
 }
 
 .mp-parade-track {
-  animation: mpParadeScroll 34s linear infinite;
+  animation: mpParadeScrollForward 30s linear infinite;
   will-change: transform;
 }
 
-@keyframes mpTuskerWalk {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
+/* --- CEREMONIAL TUSKER (Aliya): real heavy alternating 1-2 footsteps --- */
+@keyframes mpTuskerBodyGait {
+  0% {
+    transform: translate3d(0, 0px, 0) rotate(-1.1deg);
   }
   25% {
-    transform: translate3d(0, -3px, 0) rotate(-0.8deg);
+    transform: translate3d(1px, -3.5px, 0) rotate(0.9deg);
   }
   50% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
+    transform: translate3d(0, 0.5px, 0) rotate(1.4deg);
   }
   75% {
-    transform: translate3d(0, -2.5px, 0) rotate(0.9deg);
+    transform: translate3d(-1px, -3px, 0) rotate(-0.6deg);
+  }
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(-1.1deg);
   }
 }
 
-@keyframes mpDrumBeat {
+@keyframes mpTuskerBackStride {
   0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(-5.5deg);
+  }
+  50% {
+    transform: translate3d(3px, -4px, 0) rotate(5.5deg);
+  }
+}
+
+@keyframes mpTuskerFrontStride {
+  0%, 100% {
+    transform: translate3d(3px, -4px, 0) rotate(5.5deg);
+  }
+  50% {
+    transform: translate3d(-1px, 0, 0) rotate(-5.5deg);
+  }
+}
+
+@keyframes mpTuskerShadow {
+  0%, 100% {
+    transform: translateX(-52%) scaleX(0.96);
+    opacity: 0.62;
+  }
+  50% {
+    transform: translateX(-47%) scaleX(1.04);
+    opacity: 0.72;
+  }
+}
+
+.mp-tusker-body {
+  clip-path: inset(0 0 24% 0);
+  transform-origin: 50% 72%;
+  animation: mpTuskerBodyGait 1.85s ease-in-out infinite;
+}
+.mp-tusker-leg-back {
+  clip-path: inset(66% 48% 0 0);
+  transform-origin: 28% 66%;
+  animation: mpTuskerBackStride 1.85s ease-in-out infinite;
+}
+.mp-tusker-leg-front {
+  clip-path: inset(66% 0 0 46%);
+  transform-origin: 68% 66%;
+  animation: mpTuskerFrontStride 1.85s ease-in-out infinite;
+}
+.mp-shadow-tusker {
+  animation: mpTuskerShadow 1.85s ease-in-out infinite;
+}
+
+/* --- DRUMMERS (Berakarayo): energetic double-hit Geta Bera drumming --- */
+@keyframes mpDrummerUpperHit {
+  0% {
+    transform: translate3d(0, 0px, 0) rotate(-2.5deg);
+  }
+  18% {
+    transform: translate3d(2px, -3px, 0) rotate(4.2deg);
+  }
+  34% {
+    transform: translate3d(0px, -0.5px, 0) rotate(-1.2deg);
+  }
+  52% {
+    transform: translate3d(2.5px, -3.5px, 0) rotate(4.8deg);
+  }
+  74% {
+    transform: translate3d(-1px, 0px, 0) rotate(-3.2deg);
+  }
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(-2.5deg);
+  }
+}
+
+@keyframes mpMarchLegs {
+  0%, 100% {
+    transform: skewX(-6deg) translateY(0px);
+  }
+  50% {
+    transform: skewX(6deg) translateY(-2.5px);
+  }
+}
+
+@keyframes mpBeatRing {
+  0%, 12% {
+    transform: scale(0.35);
+    opacity: 0;
   }
   20% {
-    transform: translate3d(0, -3.5px, 0) rotate(-1.6deg);
+    transform: scale(0.75);
+    opacity: 0.78;
+  }
+  42% {
+    transform: scale(1.65);
+    opacity: 0;
   }
   50% {
-    transform: translate3d(0, 0, 0) rotate(1.2deg);
+    transform: scale(0.35);
+    opacity: 0;
   }
-  80% {
-    transform: translate3d(0, -2px, 0) rotate(-0.6deg);
+  56% {
+    transform: scale(0.8);
+    opacity: 0.85;
+  }
+  82%, 100% {
+    transform: scale(1.85);
+    opacity: 0;
   }
 }
 
-@keyframes mpDanceSpring {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scaleY(1);
+.mp-drummer-upper {
+  clip-path: inset(0 0 36% 0);
+  transform-origin: 48% 60%;
+  animation: mpDrummerUpperHit 0.92s cubic-bezier(0.32, 0.08, 0.42, 1) infinite;
+}
+.mp-drummer-upper-alt {
+  clip-path: inset(0 0 36% 0);
+  transform-origin: 48% 60%;
+  animation: mpDrummerUpperHit 0.92s cubic-bezier(0.32, 0.08, 0.42, 1) 0.46s infinite;
+}
+.mp-march-legs {
+  clip-path: inset(56% 0 0 0);
+  transform-origin: 50% 62%;
+  animation: mpMarchLegs 0.92s ease-in-out infinite;
+}
+.mp-march-legs-alt {
+  clip-path: inset(56% 0 0 0);
+  transform-origin: 50% 62%;
+  animation: mpMarchLegs 0.92s ease-in-out 0.46s infinite;
+}
+.mp-beat-ring {
+  animation: mpBeatRing 0.92s ease-out infinite;
+}
+.mp-beat-ring-alt {
+  animation: mpBeatRing 0.92s ease-out 0.46s infinite;
+}
+
+/* --- VES DANCERS: expressive Kandyan sway, twist & rhythmic leap --- */
+@keyframes mpDancerUpper {
+  0% {
+    transform: translate3d(-2px, 0px, 0) rotate(-6.5deg) scaleX(0.98);
   }
   25% {
-    transform: translate3d(0, -6px, 0) scaleY(1.03);
+    transform: translate3d(0px, -8.5px, 0) rotate(0deg) scaleX(1.03);
   }
   50% {
-    transform: translate3d(0, 0, 0) scaleY(0.97);
+    transform: translate3d(2px, 0.5px, 0) rotate(6.5deg) scaleX(0.98);
   }
   75% {
-    transform: translate3d(0, -4px, 0) scaleY(1.02);
+    transform: translate3d(0px, -7px, 0) rotate(0deg) scaleX(1.03);
+  }
+  100% {
+    transform: translate3d(-2px, 0px, 0) rotate(-6.5deg) scaleX(0.98);
   }
 }
 
-@keyframes mpSwaySlow {
+@keyframes mpDancerLower {
+  0%, 50%, 100% {
+    transform: translate3d(0, 1px, 0) scaleY(0.92) scaleX(1.05);
+  }
+  25%, 75% {
+    transform: translate3d(0, -6.5px, 0) scaleY(1.04) scaleX(0.96);
+  }
+}
+
+@keyframes mpDanceShadow {
+  0%, 50%, 100% {
+    transform: translateX(-50%) scaleX(1.08);
+    opacity: 0.62;
+  }
+  25%, 75% {
+    transform: translateX(-50%) scaleX(0.76);
+    opacity: 0.34;
+  }
+}
+
+.mp-dancer-upper {
+  clip-path: inset(0 0 42% 0);
+  transform-origin: 50% 56%;
+  animation: mpDancerUpper 1.2s ease-in-out infinite;
+}
+.mp-dancer-upper-alt {
+  clip-path: inset(0 0 42% 0);
+  transform-origin: 50% 56%;
+  animation: mpDancerUpper 1.2s ease-in-out 0.6s infinite;
+}
+.mp-dancer-lower {
+  clip-path: inset(50% 0 0 0);
+  transform-origin: 50% 100%;
+  animation: mpDancerLower 1.2s ease-in-out infinite;
+}
+.mp-dancer-lower-alt {
+  clip-path: inset(50% 0 0 0);
+  transform-origin: 50% 100%;
+  animation: mpDancerLower 1.2s ease-in-out 0.6s infinite;
+}
+.mp-shadow-dance {
+  animation: mpDanceShadow 1.2s ease-in-out infinite;
+}
+.mp-shadow-dance-alt {
+  animation: mpDanceShadow 1.2s ease-in-out 0.6s infinite;
+}
+
+/* --- SUPPORTING TROUPE: Sesath, Conch, Palanquin --- */
+@keyframes mpSesathMarch {
   0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+    transform: translate3d(0, 0, 0) rotate(-3.5deg);
   }
   50% {
-    transform: translate3d(0, -3px, 0) rotate(1.8deg);
+    transform: translate3d(0, -4px, 0) rotate(3.8deg);
+  }
+}
+
+@keyframes mpConchMarch {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2.5deg);
+  }
+  45% {
+    transform: translate3d(0, -3.5px, 0) rotate(1.5deg);
+  }
+  70% {
+    transform: translate3d(0, -1px, 0) rotate(-4deg);
   }
 }
 
 @keyframes mpPalanquinGlide {
   0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-0.6deg);
+    transform: translate3d(0, 0, 0) rotate(-1.2deg);
+  }
+  25% {
+    transform: translate3d(0, -3.5px, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(0, -3.5px, 0) rotate(0.6deg);
+    transform: translate3d(0, 0, 0) rotate(1.2deg);
+  }
+  75% {
+    transform: translate3d(0, -3.5px, 0) rotate(0deg);
   }
 }
 
-.mp-step-tusker {
-  transform-origin: center bottom;
-  animation: mpTuskerWalk 1.9s ease-in-out infinite;
+/* Legacy helpers kept for OpeningGate & Dress Code cutouts */
+@keyframes mpTuskerWalk {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(1.2deg);
+  }
 }
-.mp-step-drum {
-  transform-origin: center bottom;
-  animation: mpDrumBeat 1.1s ease-in-out infinite;
+
+@keyframes mpDrumBeat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  25% {
+    transform: translate3d(1.5px, -3.5px, 0) rotate(3.8deg);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  75% {
+    transform: translate3d(1.5px, -3px, 0) rotate(3.5deg);
+  }
 }
-.mp-step-drum-alt {
-  transform-origin: center bottom;
-  animation: mpDrumBeat 1.1s ease-in-out 0.35s infinite;
+
+@keyframes mpDanceSpring {
+  0%, 100% {
+    transform: translate3d(-2px, 0, 0) rotate(-5deg) scaleY(0.95);
+  }
+  25% {
+    transform: translate3d(0, -8px, 0) rotate(0deg) scaleY(1.04);
+  }
+  50% {
+    transform: translate3d(2px, 0, 0) rotate(5deg) scaleY(0.95);
+  }
+  75% {
+    transform: translate3d(0, -7px, 0) rotate(0deg) scaleY(1.04);
+  }
 }
-.mp-step-dance {
+
+.mp-step-sesath {
   transform-origin: center bottom;
-  animation: mpDanceSpring 1.45s ease-in-out infinite;
+  animation: mpSesathMarch 1.85s ease-in-out infinite;
 }
-.mp-step-sway {
+.mp-step-conch {
   transform-origin: center bottom;
-  animation: mpSwaySlow 2.4s ease-in-out infinite;
-}
-.mp-step-a {
-  transform-origin: center bottom;
-  animation: mpTuskerWalk 1.5s ease-in-out 0.2s infinite;
+  animation: mpConchMarch 2.1s ease-in-out infinite;
 }
 .mp-step-palanquin {
   transform-origin: center bottom;
-  animation: mpPalanquinGlide 2.2s ease-in-out infinite;
+  animation: mpPalanquinGlide 1.8s ease-in-out infinite;
+}
+.mp-step-tusker {
+  transform-origin: center bottom;
+  animation: mpTuskerWalk 1.85s ease-in-out infinite;
+}
+.mp-step-drum {
+  transform-origin: center bottom;
+  animation: mpDrumBeat 0.92s ease-in-out infinite;
+}
+.mp-step-drum-alt {
+  transform-origin: center bottom;
+  animation: mpDrumBeat 0.92s ease-in-out 0.46s infinite;
+}
+.mp-step-dance {
+  transform-origin: center bottom;
+  animation: mpDanceSpring 1.2s ease-in-out infinite;
+}
+.mp-step-sway {
+  transform-origin: center bottom;
+  animation: mpSesathMarch 2.0s ease-in-out infinite;
+}
+.mp-step-a {
+  transform-origin: center bottom;
+  animation: mpConchMarch 1.8s ease-in-out infinite;
 }
 
 @keyframes mpEqPulse {
@@ -299,6 +539,24 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .mp-parade-track,
+  .mp-tusker-body,
+  .mp-tusker-leg-back,
+  .mp-tusker-leg-front,
+  .mp-shadow-tusker,
+  .mp-drummer-upper,
+  .mp-drummer-upper-alt,
+  .mp-march-legs,
+  .mp-march-legs-alt,
+  .mp-beat-ring,
+  .mp-beat-ring-alt,
+  .mp-dancer-upper,
+  .mp-dancer-upper-alt,
+  .mp-dancer-lower,
+  .mp-dancer-lower-alt,
+  .mp-shadow-dance,
+  .mp-shadow-dance-alt,
+  .mp-step-sesath,
+  .mp-step-conch,
   .mp-step-tusker,
   .mp-step-drum,
   .mp-step-drum-alt,
