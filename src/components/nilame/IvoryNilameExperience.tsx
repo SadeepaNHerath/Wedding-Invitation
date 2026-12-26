@@ -162,7 +162,7 @@ export function IvoryNilameExperience() {
             --------------------------------------------------------- */}
         <section
           id="card-hero"
-          className="relative min-h-[100dvh] w-full overflow-hidden nl-linen-card px-6 pb-20 pt-10 flex flex-col justify-between"
+          className="relative min-h-[100dvh] w-full overflow-hidden nl-linen-card px-6 pb-20 pt-10 flex flex-col justify-between shadow-[inset_0_0_0_6px_rgba(182,142,59,0.28),inset_0_0_0_8px_rgba(246,239,224,0.85),inset_0_0_0_9px_rgba(166,130,50,0.48)]"
         >
           {/* Top-Left Rotating Antique-Gold Mandala */}
           <div className="pointer-events-none absolute -left-[92px] -top-[92px] h-[235px] w-[235px] opacity-90">
