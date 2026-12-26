@@ -11,6 +11,7 @@ export interface AudioControllerHandle {
 
 interface FloatingAudioToggleProps {
   audioUrl: string;
+  youtubeAudioId?: string;
   locale: PeraheraLocale;
   onToggleLocale: () => void;
   showControls: boolean;
@@ -18,20 +19,34 @@ interface FloatingAudioToggleProps {
 
 /**
  * Unobtrusive corner audio controller + subtle language pill.
- * Uses a real <audio> file if `audioUrl` is supplied; otherwise generates
- * a gentle ceremonial tanpura drone + soft bamboo/flute-like chime pattern
- * via Web Audio API so audio plays smoothly on the very first tap-to-open.
+ * Priority:
+ *  1. Direct MP3/audio `audioUrl` (<audio> element)
+ *  2. Embedded YouTube soundtrack (`youtubeAudioId` via privacy-enhanced iframe API)
+ *  3. Gentle synthesized ceremonial chime/drone fallback
  */
 export const FloatingAudioToggle = React.forwardRef<
   AudioControllerHandle,
   FloatingAudioToggleProps
->(function FloatingAudioToggle({ audioUrl, locale, onToggleLocale, showControls }, ref) {
+>(function FloatingAudioToggle(
+  { audioUrl, youtubeAudioId, locale, onToggleLocale, showControls },
+  ref
+) {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioElRef = useRef<HTMLAudioElement | null>(null);
+  const ytFrameRef = useRef<HTMLIFrameElement | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
   const masterGainRef = useRef<GainNode | null>(null);
   const timerRef = useRef<number | null>(null);
   const activeRef = useRef(false);
+
+  const sendYtCommand = (func: string, args: unknown[] = []) => {
+    const win = ytFrameRef.current?.contentWindow;
+    if (!win) return;
+    win.postMessage(
+      JSON.stringify({ event: "command", func, args }),
+      "https://www.youtube-nocookie.com"
+    );
+  };
 
   const stopSynth = () => {
     activeRef.current = false;
@@ -48,7 +63,10 @@ export const FloatingAudioToggle = React.forwardRef<
 
   const startSynth = () => {
     try {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext;
       if (!AudioCtx) return;
 
       if (!ctxRef.current) {
@@ -57,7 +75,6 @@ export const FloatingAudioToggle = React.forwardRef<
         master.gain.value = 0.0001;
         master.connect(ctx.destination);
 
-        // Warm soft harmonic drone (D3 + A3 + D4 — serene Sri Lankan ceremonial fifth)
         [146.83, 220.0, 293.66].forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const filter = ctx.createBiquadFilter();
@@ -89,7 +106,6 @@ export const FloatingAudioToggle = React.forwardRef<
 
       activeRef.current = true;
 
-      // Gentle pentatonic bell/flute motif every 2.8s
       const notes = [293.66, 329.63, 392.0, 440.0, 523.25, 440.0, 392.0, 329.63];
       let step = 0;
       const playNote = () => {
@@ -126,6 +142,13 @@ export const FloatingAudioToggle = React.forwardRef<
         .catch(() => setIsPlaying(false));
       return;
     }
+    if (youtubeAudioId && ytFrameRef.current) {
+      sendYtCommand("unMute");
+      sendYtCommand("setVolume", [78]);
+      sendYtCommand("playVideo");
+      setIsPlaying(true);
+      return;
+    }
     startSynth();
   };
 
@@ -133,6 +156,8 @@ export const FloatingAudioToggle = React.forwardRef<
     if (isPlaying) {
       if (audioUrl && audioElRef.current) {
         audioElRef.current.pause();
+      } else if (youtubeAudioId && ytFrameRef.current) {
+        sendYtCommand("pauseVideo");
       } else {
         stopSynth();
       }
@@ -153,9 +178,28 @@ export const FloatingAudioToggle = React.forwardRef<
     };
   }, []);
 
+  const ytSrc = youtubeAudioId
+    ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
+        youtubeAudioId
+      )}?enablejsapi=1&playsinline=1&loop=1&playlist=${encodeURIComponent(
+        youtubeAudioId
+      )}&controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1`
+    : "";
+
   return (
     <>
-      {audioUrl ? <audio ref={audioElRef} src={audioUrl} loop preload="none" /> : null}
+      {audioUrl ? (
+        <audio ref={audioElRef} src={audioUrl} loop preload="auto" playsInline />
+      ) : youtubeAudioId ? (
+        <iframe
+          ref={ytFrameRef}
+          src={ytSrc}
+          title="Wedding background music"
+          allow="autoplay; encrypted-media"
+          className="pointer-events-none fixed -left-[9999px] top-0 h-[10px] w-[10px] opacity-0"
+          aria-hidden="true"
+        />
+      ) : null}
 
       <div
         className={`fixed bottom-4 right-4 z-50 flex items-center gap-2 transition-all duration-500 ${
@@ -180,7 +224,7 @@ export const FloatingAudioToggle = React.forwardRef<
           className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[#E5C48E]/75 bg-[#6B0719]/92 text-[#F6E7C8] shadow-[0_8px_22px_rgba(12,0,3,0.6)] backdrop-blur-sm transition hover:bg-[#85061F] active:scale-95"
         >
           {isPlaying ? (
-            <div className="flex items-end gap-[2.5px] h-4" aria-hidden="true">
+            <div className="flex h-4 items-end gap-[2.5px]" aria-hidden="true">
               <span className="mp-eq-bar h-2 w-[2.5px] rounded-full bg-[#E5C48E]" />
               <span className="mp-eq-bar mp-eq-bar-2 h-3.5 w-[2.5px] rounded-full bg-[#E5C48E]" />
               <span className="mp-eq-bar mp-eq-bar-3 h-2.5 w-[2.5px] rounded-full bg-[#E5C48E]" />

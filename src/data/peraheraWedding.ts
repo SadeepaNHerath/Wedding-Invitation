@@ -69,9 +69,10 @@ export const PERAHERA_WEDDING = {
   /** WhatsApp RSVP target (digits only with country code, no +) */
   whatsappNumber: "94770003344",
 
-  /** Optional MP3 audio path (e.g. "/audio/magul-bera.mp3").
-   *  When left empty, a gentle ceremonial Web Audio flute/chime ambience plays on tap. */
+  /** Background soundtrack — Gajaga Wannama (YouTube ID) or optional direct MP3 path.
+   *  If `audioUrl` is set, the local/hosted MP3 is used; otherwise `youtubeAudioId` plays seamlessly. */
   audioUrl: "",
+  youtubeAudioId: "QFi4C1EO1NA",
 
   /** Wedding Date & Nekath Timestamp (Sri Lanka Standard Time +05:30) */
   targetIso: "2027-08-14T09:42:00+05:30",

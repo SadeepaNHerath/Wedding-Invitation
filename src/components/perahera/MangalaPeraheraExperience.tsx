@@ -1043,6 +1043,7 @@ export function MangalaPeraheraExperience() {
       <FloatingAudioToggle
         ref={audioRef}
         audioUrl={PERAHERA_WEDDING.audioUrl}
+        youtubeAudioId={PERAHERA_WEDDING.youtubeAudioId}
         locale={locale}
         onToggleLocale={() => setLocale((l) => (l === "en" ? "si" : "en"))}
         showControls={!gateVisible}
