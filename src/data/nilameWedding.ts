@@ -20,9 +20,8 @@ export const NILAME_WEDDING = {
     si: "සිල්වා මහතා සහ මහත්මිය",
   } satisfies LocalizedText,
 
-  /** Same soundtrack used in https://invitation.lk/samples/ivory-nilame */
-  audioUrl:
-    "https://invitation-lk-receipts-v2.sgp1.digitaloceanspaces.com/site/music/kandy-perahera-drums.mp3",
+  /** Same soundtrack as ivory-nilame, trimmed past the 10.5s Hak Gediya conch intro */
+  audioUrl: "/audio/nilame-drums.mp3",
 
   bride: {
     firstName: { en: "Kavindi", si: "කවිඳි" },

@@ -156,10 +156,10 @@ export function PoruwaFinale({ locale, onReplay }: PoruwaFinaleProps) {
             draggable={false}
           />
 
-          {/* Seamless Embrace at the Heart of the Poruwa */}
+          {/* Seamless Ring Exchange (mudda danawa) at the Heart of the Poruwa */}
           <motion.img
-            src="/images/nilame/couple-hug.webp"
-            alt="Kavindi and Dineth embracing atop the Kandyan Poruwa"
+            src="/images/nilame/couple-ring.webp"
+            alt="Kavindi and Dineth exchanging rings atop the Kandyan Poruwa"
             style={{ opacity: hugOpacity, scale: hugScale }}
             className="pointer-events-none absolute bottom-[70px] left-1/2 z-30 h-[206px] w-auto -translate-x-1/2 origin-bottom object-contain drop-shadow-[0_12px_22px_rgba(70,58,36,0.24)]"
             draggable={false}
