@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Sparkles } from "lucide-react";
 import { NILAME_WEDDING, type NilameLocale } from "@/data/nilameWedding";
 
 /**
@@ -95,22 +94,22 @@ export function ScratchHeart({ locale }: { locale: NilameLocale }) {
             "path('M105 182 C105 182 14 126 14 62 C14 28 40 8 68 8 C86 8 98 18 105 32 C112 18 124 8 142 8 C170 8 196 28 196 62 C196 126 105 182 105 182 Z')",
         }}
       >
-        {/* Underneath: revealed date */}
-        <div className="flex h-full w-full flex-col items-center justify-center bg-[#FAF5EC] px-4 pb-6 pt-3 text-center">
-          <Sparkles className="mb-1 h-4 w-4 text-[#A98A4A]" />
+        {/* Underneath: revealed date (zero sparkle star icon!) */}
+        <div className="flex h-full w-full flex-col items-center justify-center bg-[#FAF3E2] px-4 pb-6 pt-3 text-center">
+          <span className="mb-1.5 h-px w-10 bg-[#B68E3B]/65" aria-hidden="true" />
           <span
-            className={`text-[#8A765C] ${
+            className={`text-[#9E782C] ${
               isSi ? "font-si-body text-[11px]" : "font-mont text-[9px] tracking-[0.22em] uppercase"
             }`}
           >
             {isSi ? "සෙනසුරාදා" : "Saturday"}
           </span>
-          <span className="mt-1 font-cormorant text-[23px] font-semibold leading-tight text-[#463E36]">
+          <span className="mt-1 font-cormorant text-[23px] font-semibold leading-tight text-[#352A1D]">
             {isSi ? "14 අගෝස්තු" : "14 August"}
           </span>
-          <span className="font-cormorant text-[18px] text-[#6E5C45]">2027</span>
+          <span className="font-cormorant text-[18px] text-[#7D6128]">2027</span>
           <span
-            className={`mt-1.5 text-[#61202C] ${
+            className={`mt-1.5 text-[#8F6A1D] ${
               isSi ? "font-si-display text-[13px] font-semibold" : "font-mont text-[10px] tracking-[0.18em] uppercase"
             }`}
           >

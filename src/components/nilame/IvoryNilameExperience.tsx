@@ -5,6 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   CalendarPlus,
+  Home,
+  Mail,
   MapPin,
   MessageCircle,
   Minus,
@@ -131,7 +133,7 @@ export function IvoryNilameExperience() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#E8E0D1] flex justify-center">
+    <div className="min-h-screen w-full bg-[#E6DAC0] flex justify-center">
       {/* Subtle drifting ivory & gold jasmine petals */}
       <FallingPetals />
 
@@ -148,26 +150,26 @@ export function IvoryNilameExperience() {
         ) : null}
       </AnimatePresence>
 
-      {/* Centered Portrait Ivory Stage (full-bleed mobile, 460px desktop) */}
+      {/* Centered Portrait Gold-Lotus Parchment Stage (matches image 3 vibe!) */}
       <main
-        className={`relative flex min-h-screen w-full max-w-[460px] flex-col bg-[#FBF8F1] text-[#463E36] shadow-[0_0_80px_rgba(70,58,42,0.22)] ${
+        className={`relative flex min-h-screen w-full max-w-[460px] flex-col bg-[#F5EEDB] text-[#352A1D] shadow-[0_0_80px_rgba(92,70,28,0.22)] ${
           isSi ? "nl-lang-si" : ""
         }`}
       >
         {/* ---------------------------------------------------------
-            1. PHYSICAL CARD HERO (matches uploaded card layout!)
-               Two rotating gold circular Mandalas in top-left & bottom-right
+            1. PHYSICAL CARD HERO (matches uploaded card + image 3 gold vibe!)
+               Two rotating antique-gold Mandalas in top-left & bottom-right
             --------------------------------------------------------- */}
         <section
           id="card-hero"
-          className="relative min-h-[100dvh] w-full overflow-hidden nl-linen-card px-6 pb-10 pt-10 flex flex-col justify-between"
+          className="relative min-h-[100dvh] w-full overflow-hidden nl-linen-card px-6 pb-20 pt-10 flex flex-col justify-between"
         >
-          {/* Top-Left Rotating Gold Mandala */}
+          {/* Top-Left Rotating Antique-Gold Mandala */}
           <div className="pointer-events-none absolute -left-[92px] -top-[92px] h-[235px] w-[235px] opacity-90">
             <GoldMandala className="h-full w-full" />
           </div>
 
-          {/* Bottom-Right Rotating Gold Mandala (opposite direction) */}
+          {/* Bottom-Right Rotating Antique-Gold Mandala (opposite direction) */}
           <div className="pointer-events-none absolute -bottom-[104px] -right-[98px] h-[250px] w-[250px] opacity-90">
             <GoldMandala className="h-full w-full" reverse />
           </div>
@@ -206,10 +208,10 @@ export function IvoryNilameExperience() {
                   {NILAME_WEDDING.bride.relation[locale]}
                 </p>
                 <h1
-                  className={`mt-1.5 text-[#3C332B] leading-tight ${
+                  className={`mt-1.5 text-[#8F6A1D] leading-tight ${
                     isSi
-                      ? "font-si-display text-[24px] font-bold"
-                      : "font-script text-[36px]"
+                      ? "font-si-display text-[26px] font-bold"
+                      : "font-script text-[38px]"
                   }`}
                 >
                   {NILAME_WEDDING.bride.firstName[locale]}
@@ -235,10 +237,10 @@ export function IvoryNilameExperience() {
                   {NILAME_WEDDING.groom.relation[locale]}
                 </p>
                 <h2
-                  className={`mt-1.5 text-[#3C332B] leading-tight ${
+                  className={`mt-1.5 text-[#8F6A1D] leading-tight ${
                     isSi
-                      ? "font-si-display text-[24px] font-bold"
-                      : "font-script text-[36px]"
+                      ? "font-si-display text-[26px] font-bold"
+                      : "font-script text-[38px]"
                   }`}
                 >
                   {NILAME_WEDDING.groom.firstName[locale]}
@@ -320,9 +322,9 @@ export function IvoryNilameExperience() {
               {NILAME_WEDDING.nekathNote[locale]}
             </p>
 
-            {/* Twin Swans Heart Emblem (center bottom) */}
+            {/* Real Hansa Puttuwa Twin Swans Emblem (center bottom) */}
             <div className="mt-5">
-              <TwinSwansEmblem className="mx-auto h-14 w-24 opacity-90" />
+              <TwinSwansEmblem className="h-[68px] w-[116px]" />
             </div>
           </motion.div>
 
@@ -455,6 +457,7 @@ export function IvoryNilameExperience() {
             4. THE CELEBRATION — Poruwa & Nekath + Google Calendar
             --------------------------------------------------------- */}
         <motion.section
+          id="celebration"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -531,6 +534,7 @@ export function IvoryNilameExperience() {
             5. VENUE — Hotel Yapahuwa Paradise + Google Maps
             --------------------------------------------------------- */}
         <motion.section
+          id="venue"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -586,6 +590,7 @@ export function IvoryNilameExperience() {
             6. RSVP — WhatsApp Pre-filled Reply
             --------------------------------------------------------- */}
         <motion.section
+          id="rsvp"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -730,6 +735,43 @@ export function IvoryNilameExperience() {
           <PoruwaFinale locale={locale} onReplay={handleReplay} />
         </div>
       </main>
+
+      {/* Subtle Frosted Gold Bottom Quick-Nav Pill (inspired by image 3, no gallery!) */}
+      {!gateVisible ? (
+        <nav
+          aria-label="Invitation sections"
+          className="fixed bottom-4 left-4 z-40 flex items-center gap-1 rounded-full border border-[#C8A85C] bg-[#FAF4E4]/92 p-1 shadow-[0_8px_24px_rgba(92,70,28,0.18)] backdrop-blur-md"
+        >
+          <a
+            href="#card-hero"
+            aria-label="Home"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#C49A3E] to-[#987224] text-white shadow-sm"
+          >
+            <Home className="h-4 w-4" strokeWidth={1.8} />
+          </a>
+          <a
+            href="#celebration"
+            aria-label="Schedule"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-[#8F6A1D] transition hover:bg-[#EFE4C7]"
+          >
+            <CalendarPlus className="h-4 w-4" strokeWidth={1.8} />
+          </a>
+          <a
+            href="#venue"
+            aria-label="Venue"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-[#8F6A1D] transition hover:bg-[#EFE4C7]"
+          >
+            <MapPin className="h-4 w-4" strokeWidth={1.8} />
+          </a>
+          <a
+            href="#rsvp"
+            aria-label="RSVP"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-[#8F6A1D] transition hover:bg-[#EFE4C7]"
+          >
+            <Mail className="h-4 w-4" strokeWidth={1.8} />
+          </a>
+        </nav>
+      ) : null}
 
       {/* Corner Audio (exact ivory-nilame drums track) + EN/Sinhala Toggle */}
       <FloatingNilameAudio

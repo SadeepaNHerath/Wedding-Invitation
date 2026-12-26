@@ -26,9 +26,9 @@ export function GoldMandala({
     >
       <defs>
         <radialGradient id="nlGoldGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#DFC487" />
-          <stop offset="55%" stopColor="#B89143" />
-          <stop offset="100%" stopColor="#8B6826" />
+          <stop offset="0%" stopColor="#D7B257" />
+          <stop offset="55%" stopColor="#A67E26" />
+          <stop offset="100%" stopColor="#7C5A18" />
         </radialGradient>
       </defs>
 
@@ -160,48 +160,17 @@ export function CoupleWreath({
 }
 
 /**
- * Twin swans forming a heart over gentle water ripples
- * (matching the bottom emblem of the uploaded physical card).
+ * Real antique-gold Sri Lankan twin swans (Hansa Puttuwa) forming a heart
+ * over gentle water ripples (replaces minimalist SVG).
  */
-export function TwinSwansEmblem({ className = "h-14 w-24" }: { className?: string }) {
+export function TwinSwansEmblem({ className = "h-16 w-28" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 120 72" className={className} fill="none" aria-hidden="true">
-      {/* Left swan neck forming left half of heart */}
-      <path
-        d="M60 32C57 18 46 12 40 20C36 25 40 33 44 38C47 42 46 47 40 49H56C59 49 60 46 60 42V32Z"
-        stroke="#4E463E"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-        fill="#EDE6D8"
-      />
-      {/* Left wing plumage */}
-      <path
-        d="M44 49C31 49 21 42 18 29C24 31 28 36 31 39C26 30 24 24 23 19C30 22 35 28 38 35C35 27 33 21 34 15C40 19 44 27 45 36"
-        stroke="#4E463E"
-        strokeWidth="1.35"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Right swan neck forming right half of heart */}
-      <path
-        d="M60 32C63 18 74 12 80 20C84 25 80 33 76 38C73 42 74 47 80 49H64C61 49 60 46 60 42V32Z"
-        stroke="#4E463E"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-        fill="#EDE6D8"
-      />
-      {/* Right wing plumage */}
-      <path
-        d="M76 49C89 49 99 42 102 29C96 31 92 36 89 39C94 30 96 24 97 19C90 22 85 28 82 35C85 27 87 21 86 15C80 19 76 27 75 36"
-        stroke="#4E463E"
-        strokeWidth="1.35"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Water ripples */}
-      <path d="M22 55H98" stroke="#6E655A" strokeWidth="1.15" strokeLinecap="round" />
-      <path d="M32 60H88" stroke="#8C8276" strokeWidth="1" strokeLinecap="round" />
-      <path d="M44 65H76" stroke="#A89F92" strokeWidth="0.9" strokeLinecap="round" />
-    </svg>
+    /* eslint-disable-next-line @next/next/no-img-element */
+    <img
+      src="/images/nilame/swans.webp"
+      alt="Traditional Sri Lankan Hansa Puttuwa twin swans"
+      className={`mx-auto object-contain drop-shadow-[0_4px_10px_rgba(120,88,24,0.18)] ${className}`}
+      draggable={false}
+    />
   );
 }

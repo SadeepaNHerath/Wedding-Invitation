@@ -18,8 +18,8 @@
 html,
 body {
   min-height: 100%;
-  background-color: #e8e0d1;
-  color: var(--nl-ink);
+  background-color: #e9dec4;
+  color: #352a1d;
   font-family: var(--font-cormorant);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -46,26 +46,14 @@ body {
   text-transform: none !important;
 }
 
-/* Warm pearlescent ivory linen cardstock surface */
+/* Warm creamy-champagne lotus parchment surface (matches user's 3rd reference image!) */
 .nl-linen-card {
-  background-color: var(--nl-ivory);
+  background-color: #f5eedb;
   background-image:
-    radial-gradient(ellipse 85% 55% at 50% 15%, rgba(255, 253, 247, 0.85), transparent 65%),
-    radial-gradient(ellipse 85% 60% at 50% 100%, rgba(196, 174, 134, 0.16), transparent 70%),
-    repeating-linear-gradient(
-      0deg,
-      rgba(169, 138, 74, 0.025) 0px,
-      rgba(169, 138, 74, 0.025) 1px,
-      transparent 1px,
-      transparent 4px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(70, 62, 54, 0.018) 0px,
-      rgba(70, 62, 54, 0.018) 1px,
-      transparent 1px,
-      transparent 5px
-    );
+    radial-gradient(ellipse 90% 55% at 50% 10%, rgba(255, 252, 240, 0.85), transparent 68%),
+    radial-gradient(ellipse 95% 60% at 50% 95%, rgba(214, 191, 138, 0.28), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none'%3E%3Cg opacity='0.14' stroke='%23A68232' stroke-width='0.9'%3E%3Cpath d='M90 52C98 66 100 80 90 92C80 80 82 66 90 52Z'/%3E%3Cpath d='M90 92C76 80 65 72 56 76C63 88 74 96 90 92Z'/%3E%3Cpath d='M90 92C104 80 115 72 124 76C117 88 106 96 90 92Z'/%3E%3Cpath d='M90 92C72 92 58 98 52 108C66 112 80 106 90 92Z'/%3E%3Cpath d='M90 92C108 92 122 98 128 108C114 112 100 106 90 92Z'/%3E%3Cpath d='M70 114H110' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 180px 180px;
 }
 
 /* Slow circular rotation for the two corner Kandyan gold Mandalas */

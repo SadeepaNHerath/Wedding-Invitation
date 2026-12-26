@@ -11,13 +11,15 @@ interface PoruwaFinaleProps {
 }
 
 /**
- * Signature Scroll-Driven Kandyan Poruwa Finale:
- *  - 0%  -> 25%: Couple stands gracefully BESIDE the carved Kandyan Poruwa.
- *  - 25% -> 68%: Scrolling guides them gently inward & UP the carved steps
- *                onto the sacred raised platform (with natural stepping motion).
- *  - 68% -> 100%: Bathed in glowing golden candlelight inside the jasmine arch,
- *                 they settle close together in a warm embrace as the final
- *                 blessing and Call Bride / Call Groom buttons rise into view.
+ * True Two-Sided Scroll-Driven Kandyan Poruwa Finale:
+ *  - 0%  -> 22%: Bride stands on the LEFT beside the Poruwa; Nilame Groom stands
+ *                on the RIGHT beside the Poruwa.
+ *  - 22% -> 62%: As the guest scrolls, BOTH walk inward from opposite sides and
+ *                step UP onto the raised carved Poruwa platform together.
+ *  - 62% -> 100%: At the center under the glowing jasmine arch, the two solo
+ *                 figures cross-dissolve seamlessly into the warm Kandyan
+ *                 embrace (`couple-hug.webp`) as the golden halo & closing
+ *                 blessing + Call Bride / Call Groom buttons rise into view.
  */
 export function PoruwaFinale({ locale, onReplay }: PoruwaFinaleProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -29,44 +31,56 @@ export function PoruwaFinale({ locale, onReplay }: PoruwaFinaleProps) {
   const isSi = locale === "si";
   const ui = NILAME_WEDDING.ui;
 
-  // Couple starts cleanly BESIDE the Poruwa (right side), glides inward & steps UP onto platform
-  const coupleX = useTransform(scrollYProgress, [0, 0.16, 0.42, 0.66, 1], [126, 114, 46, -4, -4]);
-  const coupleY = useTransform(
+  // Bride walks in from LEFT side beside the Poruwa -> steps UP onto left-center platform
+  const brideX = useTransform(scrollYProgress, [0, 0.18, 0.42, 0.62, 0.72], [-146, -138, -76, -24, -18]);
+  const brideY = useTransform(
     scrollYProgress,
-    [0, 0.16, 0.3, 0.44, 0.56, 0.68, 1],
-    [16, 16, 4, -8, -22, -36, -36]
+    [0, 0.18, 0.34, 0.48, 0.62, 0.72],
+    [16, 16, 2, -16, -34, -36]
   );
-  const coupleScale = useTransform(scrollYProgress, [0, 0.62, 0.88], [0.74, 0.94, 1.0]);
-  const coupleRotate = useTransform(scrollYProgress, [0, 0.28, 0.48, 0.68, 1], [2, -1.5, 1.5, 0, 0]);
+  const brideScale = useTransform(scrollYProgress, [0, 0.62], [0.88, 0.94]);
 
-  // Radiant golden blessing halo blooms behind the Poruwa arch as they unite
-  const haloOpacity = useTransform(scrollYProgress, [0.28, 0.72], [0.15, 0.95]);
-  const haloScale = useTransform(scrollYProgress, [0.28, 0.75], [0.75, 1.2]);
+  // Nilame Groom walks in from RIGHT side beside the Poruwa -> steps UP onto right-center platform
+  const groomX = useTransform(scrollYProgress, [0, 0.18, 0.42, 0.62, 0.72], [146, 138, 76, 24, 18]);
+  const groomY = useTransform(
+    scrollYProgress,
+    [0, 0.18, 0.34, 0.48, 0.62, 0.72],
+    [16, 16, 2, -16, -34, -36]
+  );
+  const groomScale = useTransform(scrollYProgress, [0, 0.62], [0.88, 0.95]);
 
-  // Subtle brass oil-lamp flame glow on left & right lamps
-  const lampGlow = useTransform(scrollYProgress, [0.12, 0.68], [0.35, 0.95]);
+  // Graceful cross-dissolve when they meet at the heart of the Poruwa
+  const soloOpacity = useTransform(scrollYProgress, [0.58, 0.72], [1, 0]);
+  const hugOpacity = useTransform(scrollYProgress, [0.6, 0.76], [0, 1]);
+  const hugScale = useTransform(scrollYProgress, [0.6, 0.88], [0.94, 1.02]);
 
-  // Gentle scroll prompt fades out as guest begins walking them up
+  // Radiant golden blessing halo behind the carved arch
+  const haloOpacity = useTransform(scrollYProgress, [0.3, 0.76], [0.16, 0.95]);
+  const haloScale = useTransform(scrollYProgress, [0.3, 0.78], [0.75, 1.2]);
+
+  // Brass oil-lamp flame warmth
+  const lampGlow = useTransform(scrollYProgress, [0.15, 0.68], [0.38, 0.96]);
+
+  // Scroll hint fades out once guest starts scrolling
   const hintOpacity = useTransform(scrollYProgress, [0, 0.18], [1, 0]);
 
-  // Final blessing & Call buttons rise smoothly once they embrace
-  const finaleTextOpacity = useTransform(scrollYProgress, [0.58, 0.8], [0, 1]);
-  const finaleTextY = useTransform(scrollYProgress, [0.58, 0.8], [18, 0]);
+  // Final blessing & Call buttons rise smoothly
+  const finaleTextOpacity = useTransform(scrollYProgress, [0.64, 0.84], [0, 1]);
+  const finaleTextY = useTransform(scrollYProgress, [0.64, 0.84], [18, 0]);
 
-  // Subtle intimate camera push-in on the whole Poruwa scene
-  const stageScale = useTransform(scrollYProgress, [0, 1], [0.97, 1.04]);
+  const stageScale = useTransform(scrollYProgress, [0, 1], [0.97, 1.03]);
 
   return (
     <section
       ref={containerRef}
       id="poruwa-finale"
-      className="relative h-[225vh] w-full"
+      className="relative h-[235vh] w-full"
     >
       <div className="sticky top-0 flex h-[100dvh] w-full flex-col items-center justify-between overflow-hidden px-4 py-7 text-center">
         {/* Top gentle scroll prompt */}
         <motion.div style={{ opacity: hintOpacity }} className="pt-1">
           <p
-            className={`text-[#7D6C56] ${
+            className={`text-[#8F6A1D] ${
               isSi
                 ? "font-si-body text-[13px]"
                 : "font-mont text-[10px] tracking-[0.26em] uppercase"
@@ -74,13 +88,13 @@ export function PoruwaFinale({ locale, onReplay }: PoruwaFinaleProps) {
           >
             {ui.poruwaFinaleHint[locale]}
           </p>
-          <span className="mx-auto mt-2 block h-5 w-px bg-gradient-to-b from-[#A98A4A] to-transparent" />
+          <span className="mx-auto mt-2 block h-5 w-px bg-gradient-to-b from-[#A67E26] to-transparent" />
         </motion.div>
 
         {/* Center Living Poruwa Theatre Stage */}
         <motion.div
           style={{ scale: stageScale }}
-          className="relative mx-auto flex h-[345px] w-full max-w-[400px] items-end justify-center"
+          className="relative mx-auto flex h-[348px] w-full max-w-[420px] items-end justify-center"
         >
           {/* Radiant golden blessing halo behind the carved arch */}
           <motion.div
@@ -92,7 +106,7 @@ export function PoruwaFinale({ locale, onReplay }: PoruwaFinaleProps) {
               className="h-full w-full rounded-full blur-2xl"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(226,191,112,0.6) 0%, rgba(226,191,112,0.16) 55%, transparent 75%)",
+                  "radial-gradient(circle, rgba(226,191,112,0.62) 0%, rgba(226,191,112,0.16) 55%, transparent 75%)",
               }}
             />
           </motion.div>
@@ -100,18 +114,18 @@ export function PoruwaFinale({ locale, onReplay }: PoruwaFinaleProps) {
           {/* Left & Right Brass Oil Lamp Warm Candle Glows */}
           <motion.span
             style={{ opacity: lampGlow }}
-            className="pointer-events-none absolute bottom-[122px] left-[42px] z-20 h-10 w-10 rounded-full bg-[#F5C663]/55 blur-md"
+            className="pointer-events-none absolute bottom-[120px] left-[54px] z-20 h-10 w-10 rounded-full bg-[#F5C663]/55 blur-md"
             aria-hidden="true"
           />
           <motion.span
             style={{ opacity: lampGlow }}
-            className="pointer-events-none absolute bottom-[122px] right-[42px] z-20 h-10 w-10 rounded-full bg-[#F5C663]/55 blur-md"
+            className="pointer-events-none absolute bottom-[120px] right-[54px] z-20 h-10 w-10 rounded-full bg-[#F5C663]/55 blur-md"
             aria-hidden="true"
           />
 
           {/* Subtle ground contact shadow */}
           <div
-            className="pointer-events-none absolute bottom-3 left-1/2 h-4 w-[80%] -translate-x-1/2 rounded-full bg-[#463E36]/14 blur-[6px]"
+            className="pointer-events-none absolute bottom-3 left-1/2 h-4 w-[80%] -translate-x-1/2 rounded-full bg-[#5C461C]/16 blur-[6px]"
             aria-hidden="true"
           />
 
@@ -120,21 +134,34 @@ export function PoruwaFinale({ locale, onReplay }: PoruwaFinaleProps) {
           <img
             src="/images/nilame/poruwa.webp"
             alt="Traditional carved Kandyan Poruwa ceremonial platform"
-            className="relative z-10 h-[318px] w-auto max-w-[335px] -translate-x-4 object-contain drop-shadow-[0_12px_20px_rgba(70,60,46,0.16)]"
+            className="relative z-10 h-[316px] w-auto max-w-[330px] object-contain drop-shadow-[0_12px_20px_rgba(92,70,28,0.18)]"
             draggable={false}
           />
 
-          {/* Couple: starts beside the Poruwa -> steps up -> embraces under the arch */}
+          {/* Solo Bride approaching from LEFT side beside the Poruwa */}
+          <motion.img
+            src="/images/nilame/bride.webp"
+            alt="Bride in Kandyan Osariya stepping onto the Poruwa from the left"
+            style={{ x: brideX, y: brideY, scale: brideScale, opacity: soloOpacity }}
+            className="pointer-events-none absolute bottom-[34px] left-1/2 z-20 h-[194px] w-auto -translate-x-1/2 origin-bottom object-contain drop-shadow-[0_8px_14px_rgba(70,58,36,0.2)]"
+            draggable={false}
+          />
+
+          {/* Solo Nilame Groom approaching from RIGHT side beside the Poruwa */}
+          <motion.img
+            src="/images/nilame/groom.webp"
+            alt="Groom in Kandyan Nilame attire stepping onto the Poruwa from the right"
+            style={{ x: groomX, y: groomY, scale: groomScale, opacity: soloOpacity }}
+            className="pointer-events-none absolute bottom-[34px] left-1/2 z-20 h-[204px] w-auto -translate-x-1/2 origin-bottom object-contain drop-shadow-[0_8px_14px_rgba(70,58,36,0.2)]"
+            draggable={false}
+          />
+
+          {/* Seamless Embrace at the Heart of the Poruwa */}
           <motion.img
             src="/images/nilame/couple-hug.webp"
-            alt="Kavindi and Dineth stepping onto the Poruwa and embracing"
-            style={{
-              x: coupleX,
-              y: coupleY,
-              scale: coupleScale,
-              rotate: coupleRotate,
-            }}
-            className="pointer-events-none absolute bottom-[34px] left-1/2 z-30 h-[210px] w-auto -translate-x-[58%] origin-bottom object-contain drop-shadow-[0_12px_22px_rgba(70,60,46,0.22)]"
+            alt="Kavindi and Dineth embracing atop the Kandyan Poruwa"
+            style={{ opacity: hugOpacity, scale: hugScale }}
+            className="pointer-events-none absolute bottom-[70px] left-1/2 z-30 h-[206px] w-auto -translate-x-1/2 origin-bottom object-contain drop-shadow-[0_12px_22px_rgba(70,58,36,0.24)]"
             draggable={false}
           />
         </motion.div>
@@ -142,19 +169,19 @@ export function PoruwaFinale({ locale, onReplay }: PoruwaFinaleProps) {
         {/* Closing Blessing & Contact Buttons */}
         <motion.div
           style={{ opacity: finaleTextOpacity, y: finaleTextY }}
-          className="relative z-40 w-full max-w-[360px] pb-3"
+          className="relative z-40 w-full max-w-[360px] pb-14"
         >
           <p
-            className={`text-[#61202C] ${
+            className={`text-[#8F6A1D] ${
               isSi
                 ? "font-si-display text-[26px] font-bold leading-snug"
-                : "font-cormorant text-[30px] italic leading-tight"
+                : "font-cormorant text-[31px] italic font-medium leading-tight"
             }`}
           >
             {ui.poruwaFinaleTitle[locale]}
           </p>
           <p
-            className={`mx-auto mt-1.5 max-w-[300px] text-[#6E5F4E] ${
+            className={`mx-auto mt-1.5 max-w-[300px] text-[#5B492A] ${
               isSi
                 ? "font-si-body text-[13px] leading-[1.6]"
                 : "font-cormorant text-[16px]"
@@ -163,7 +190,7 @@ export function PoruwaFinale({ locale, onReplay }: PoruwaFinaleProps) {
             {ui.poruwaFinaleSub[locale]}
           </p>
 
-          <p className="mt-2.5 font-mont text-[10px] tracking-[0.28em] text-[#9A8463] uppercase">
+          <p className="mt-2.5 font-mont text-[10px] tracking-[0.28em] text-[#9E782C] uppercase">
             {NILAME_WEDDING.dateDots} · {NILAME_WEDDING.bride.firstName.en} &{" "}
             {NILAME_WEDDING.groom.firstName.en}
           </p>
@@ -171,14 +198,14 @@ export function PoruwaFinale({ locale, onReplay }: PoruwaFinaleProps) {
           <div className="mt-4 grid grid-cols-2 gap-2.5">
             <a
               href={NILAME_WEDDING.bride.phoneHref}
-              className="flex flex-col items-center rounded-[2px] border border-[#C7B492] bg-[#FAF6EE]/95 px-3 py-2 text-[#4E4335] shadow-sm transition hover:bg-[#F2E9D8]"
+              className="flex flex-col items-center rounded-[4px] border border-[#C8A85C] bg-[#FAF4E4]/95 px-3 py-2 text-[#5B4416] shadow-sm transition hover:bg-[#F0E4C4]"
             >
               <span
                 className={`inline-flex items-center gap-1.5 ${
                   isSi ? "font-si-body text-[11.5px] font-semibold" : "font-mont text-[9.5px] tracking-[0.16em] uppercase"
                 }`}
               >
-                <Phone className="h-3 w-3 text-[#A98A4A]" />
+                <Phone className="h-3 w-3 text-[#A67E26]" />
                 {ui.callBride[locale]}
               </span>
               <span className="mt-0.5 font-cormorant text-[13.5px]">
@@ -187,14 +214,14 @@ export function PoruwaFinale({ locale, onReplay }: PoruwaFinaleProps) {
             </a>
             <a
               href={NILAME_WEDDING.groom.phoneHref}
-              className="flex flex-col items-center rounded-[2px] border border-[#C7B492] bg-[#FAF6EE]/95 px-3 py-2 text-[#4E4335] shadow-sm transition hover:bg-[#F2E9D8]"
+              className="flex flex-col items-center rounded-[4px] border border-[#C8A85C] bg-[#FAF4E4]/95 px-3 py-2 text-[#5B4416] shadow-sm transition hover:bg-[#F0E4C4]"
             >
               <span
                 className={`inline-flex items-center gap-1.5 ${
                   isSi ? "font-si-body text-[11.5px] font-semibold" : "font-mont text-[9.5px] tracking-[0.16em] uppercase"
                 }`}
               >
-                <Phone className="h-3 w-3 text-[#A98A4A]" />
+                <Phone className="h-3 w-3 text-[#A67E26]" />
                 {ui.callGroom[locale]}
               </span>
               <span className="mt-0.5 font-cormorant text-[13.5px]">
@@ -206,7 +233,7 @@ export function PoruwaFinale({ locale, onReplay }: PoruwaFinaleProps) {
           <button
             type="button"
             onClick={onReplay}
-            className={`mt-3 inline-flex items-center gap-1.5 text-[#7E6C56] underline-offset-4 transition hover:text-[#463E36] hover:underline ${
+            className={`mt-3 inline-flex items-center gap-1.5 text-[#8F6A1D] underline-offset-4 transition hover:text-[#352A1D] hover:underline ${
               isSi ? "font-si-body text-[12px]" : "font-mont text-[9.5px] tracking-[0.2em] uppercase"
             }`}
           >
