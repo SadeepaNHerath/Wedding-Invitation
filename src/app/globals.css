@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+:root {
+  /* Mode 1: Kandyan Pearl */
+  --pearl-ivory: #f6f2e8;
+  --pearl-warm: #ede7d9;
+  --champagne-desk: #ddd5c7;
+  --champagne-deep: #ccc2b0;
+  --antique-gold: #b48a3c;
+  --gold-bright: #d9b664;
+  --gold-deep: #856120;
+  --silver-filigree: #b9b2a4;
+  --charcoal-ink: #242220;
+  --ink-soft: #4e4943;
+  --maroon-nilame: #61202c;
+
+  /* Font Stacks */
+  --font-sinhala-serif: "Noto Serif Sinhala", "Abhaya Libre", "Sinhala Sangam MN", serif;
+  --font-sinhala-display: "Abhaya Libre", "Noto Serif Sinhala", "Sinhala Sangam MN", serif;
+  --font-english-serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-script: "Great Vibes", "Snell Roundhand", cursive;
+  --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-bodoni: "Bodoni Moda", Georgia, serif;
+  --font-dm: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-fraunces: "Fraunces", Georgia, serif;
+  --font-oswald: "Oswald", "Arial Narrow", sans-serif;
+  --font-baskerville: "Libre Baskerville", Georgia, serif;
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-newsreader: "Newsreader", Georgia, serif;
+}
+
+@theme inline {
+  --color-pearl-ivory: var(--pearl-ivory);
+  --color-pearl-warm: var(--pearl-warm);
+  --color-champagne-desk: var(--champagne-desk);
+  --color-champagne-deep: var(--champagne-deep);
+  --color-antique-gold: var(--antique-gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-deep: var(--gold-deep);
+  --color-silver-filigree: var(--silver-filigree);
+  --color-charcoal-ink: var(--charcoal-ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-maroon-nilame: var(--maroon-nilame);
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--champagne-desk);
+  color: var(--charcoal-ink);
+  font-family: var(--font-ui);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   MODE 1: KANDYAN PEARL (Silk Tabletop + Pearlescent Card)
+   ========================================================= */
+.bg-silk-desk {
+  background-color: var(--champagne-desk);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 18%, rgba(255, 252, 245, 0.55), transparent 65%),
+    radial-gradient(ellipse 90% 70% at 50% 95%, rgba(145, 128, 106, 0.25), transparent 70%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+}
+
+.cardstock-pearl {
+  background-color: var(--pearl-ivory);
+  background-image:
+    linear-gradient(
+      128deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(246, 242, 232, 0.35) 38%,
+      rgba(229, 219, 198, 0.38) 68%,
+      rgba(255, 253, 246, 0.65) 100%
+    ),
+    radial-gradient(rgba(180, 138, 60, 0.08) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(255, 255, 255, 0.8) 0.75px, transparent 0.75px);
+  background-size: 100% 100%, 18px 18px, 26px 26px;
+  background-position: 0 0, 0 0, 9px 11px;
+  box-shadow:
+    0 26px 65px -18px rgba(45, 36, 24, 0.34),
+    0 8px 22px -6px rgba(45, 36, 24, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.82),
+    inset 0 0 28px rgba(196, 174, 134, 0.16);
+}
+
+/* =========================================================
+   MODE 2: 35MM CONTACT SHEET (Darkroom Light Table + Baryta)
+   ========================================================= */
+.bg-darkroom-stage {
+  background-color: #21201e;
+  background-image:
+    radial-gradient(ellipse 75% 50% at 50% 15%, rgba(255, 248, 234, 0.06), transparent 65%),
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 100% 100%, 24px 24px;
+}
+
+.baryta-print {
+  background-color: #f6f4ef;
+  box-shadow:
+    0 30px 70px -20px rgba(0, 0, 0, 0.65),
+    0 2px 8px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+
+.film-sprocket-row {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 6px,
+    rgba(246, 244, 239, 0.24) 6px,
+    rgba(246, 244, 239, 0.24) 15px,
+    transparent 15px,
+    transparent 24px
+  );
+}
+
+/* =========================================================
+   MODE 3: VELLUM GATEFOLD (Couture Cotton + Frosted Vellum)
+   ========================================================= */
+.bg-couture-stone {
+  background-color: #d7d4cc;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 20%, rgba(255, 255, 252, 0.45), transparent 68%),
+    radial-gradient(rgba(35, 48, 40, 0.04) 0.75px, transparent 0.75px);
+  background-size: 100% 100%, 20px 20px;
+}
+
+.cotton-600gsm {
+  background-color: #efece4;
+  background-image:
+    radial-gradient(rgba(35, 48, 40, 0.05) 0.6px, transparent 0.6px),
+    radial-gradient(rgba(255, 255, 255, 0.7) 0.6px, transparent 0.6px);
+  background-size: 14px 14px, 21px 21px;
+  background-position: 0 0, 7px 9px;
+  box-shadow:
+    0 28px 65px -20px rgba(26, 36, 30, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.78),
+    inset 0 0 34px rgba(176, 170, 158, 0.22);
+}
+
+.vellum-door {
+  background: linear-gradient(
+    145deg,
+    rgba(253, 252, 248, 0.84) 0%,
+    rgba(242, 239, 231, 0.76) 55%,
+    rgba(232, 228, 218, 0.82) 100%
+  );
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.68),
+    0 8px 24px rgba(32, 42, 36, 0.14);
+}
+
+.letterpress-text {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85), 0 -0.5px 0 rgba(25, 34, 28, 0.12);
+}
+
+/* =========================================================
+   MODE 4: CEYLON BOTANICAL PRESS (Handmade Oatmeal Paper)
+   ========================================================= */
+.bg-botanical-linen {
+  background-color: #cfc9bc;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 50% 15%, rgba(252, 248, 239, 0.45), transparent 65%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(42, 62, 48, 0.025) 0px,
+      rgba(42, 62, 48, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+.handmade-oatmeal {
+  background-color: #f2ece0;
+  background-image:
+    radial-gradient(rgba(122, 99, 68, 0.1) 0.9px, transparent 0.9px),
+    radial-gradient(rgba(42, 62, 48, 0.07) 0.7px, transparent 0.7px),
+    linear-gradient(160deg, rgba(255, 252, 244, 0.55) 0%, rgba(226, 216, 198, 0.25) 100%);
+  background-size: 22px 22px, 31px 31px, 100% 100%;
+  background-position: 0 0, 11px 15px, 0 0;
+  box-shadow:
+    0 22px 46px -16px rgba(42, 34, 24, 0.28),
+    0 4px 12px rgba(42, 34, 24, 0.1),
+    inset 0 0 0 1px rgba(255, 252, 245, 0.7);
+}
+
+/* =========================================================
+   MODE 5: MAHO EXPRESS TICKET (Vintage Ceylon Railway Buff)
+   ========================================================= */
+.bg-railway-table {
+  background-color: #2b2421;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 50% 16%, rgba(166, 125, 51, 0.14), transparent 66%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+}
+
+.railway-buff {
+  background-color: #f2ead6;
+  background-image:
+    radial-gradient(rgba(117, 34, 43, 0.05) 0.75px, transparent 0.75px),
+    linear-gradient(180deg, rgba(255, 252, 244, 0.5) 0%, rgba(218, 204, 174, 0.35) 100%);
+  background-size: 16px 16px, 100% 100%;
+  box-shadow:
+    0 26px 60px -18px rgba(10, 6, 4, 0.58),
+    inset 0 0 0 1px rgba(158, 118, 48, 0.35);
+}
+
+/* =========================================================
+   MODE 6: THE WAYAMBA GAZETTE (Warm European Newsprint)
+   ========================================================= */
+.bg-press-desk {
+  background-color: #d4cfc4;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 18%, rgba(255, 253, 248, 0.4), transparent 65%),
+    radial-gradient(rgba(23, 22, 21, 0.04) 0.7px, transparent 0.7px);
+  background-size: 100% 100%, 18px 18px;
+}
+
+.newsprint-sheet {
+  background-color: #efebe0;
+  background-image:
+    radial-gradient(rgba(23, 22, 21, 0.065) 0.65px, transparent 0.65px),
+    linear-gradient(90deg, rgba(23, 22, 21, 0.04) 0%, transparent 4%, transparent 96%, rgba(23, 22, 21, 0.03) 100%);
+  background-size: 12px 12px, 100% 100%;
+  box-shadow:
+    0 26px 60px -20px rgba(23, 22, 21, 0.36),
+    2px 2px 0 #e3ded1,
+    5px 5px 0 #d6d0c2;
+}
+
+/* =========================================================
+   SHARED MOTION, 3D & TYPOGRAPHY UTILITIES
+   ========================================================= */
+@keyframes pearlSheen {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  65% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.pearl-sheen-bar {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 252, 238, 0.55) 45%,
+    rgba(217, 182, 100, 0.16) 55%,
+    transparent
+  );
+  animation: pearlSheen 9s ease-in-out infinite;
+}
+
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.font-si-body {
+  font-family: var(--font-sinhala-serif);
+}
+.font-si-name {
+  font-family: var(--font-sinhala-display);
+}
+.font-en-serif {
+  font-family: var(--font-english-serif);
+}
+.font-en-script {
+  font-family: var(--font-script);
+}
+.font-bodoni {
+  font-family: var(--font-bodoni);
+}
+.font-dm {
+  font-family: var(--font-dm);
+}
+.font-fraunces {
+  font-family: var(--font-fraunces);
+}
+.font-oswald {
+  font-family: var(--font-oswald);
+}
+.font-baskerville {
+  font-family: var(--font-baskerville);
+}
+.font-playfair {
+  font-family: var(--font-playfair);
+}
+.font-newsreader {
+  font-family: var(--font-newsreader);
+}
+
+@keyframes inkWriteReveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.3;
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+.animate-ink-write {
+  animation: inkWriteReveal 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+
+@keyframes gentleGoldPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(217, 182, 100, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(217, 182, 100, 0);
+  }
+}
+
+.animate-gold-pulse {
+  animation: gentleGoldPulse 2.8s ease-in-out infinite;
+}
