@@ -1,16 +1,16 @@
 import { Suspense } from "react";
-import { MangalaPeraheraExperience } from "@/components/perahera/MangalaPeraheraExperience";
+import { IvoryNilameExperience } from "@/components/nilame/IvoryNilameExperience";
 
 export default function HomePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen w-full bg-[#2A0209] flex items-center justify-center">
-          <div className="h-8 w-8 rounded-full border-2 border-[#E5C48E]/40 border-t-[#E5C48E] animate-spin" />
+        <div className="min-h-screen w-full bg-[#E8E0D1] flex items-center justify-center">
+          <div className="h-8 w-8 rounded-full border-2 border-[#C7B38B]/40 border-t-[#A98A4A] animate-spin" />
         </div>
       }
     >
-      <MangalaPeraheraExperience />
+      <IvoryNilameExperience />
     </Suspense>
   );
 }

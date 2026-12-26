@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#4A0412",
+  themeColor: "#F6F0E4",
   width: "device-width",
   initialScale: 1,
 };
@@ -15,13 +15,13 @@ const siteBaseUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteBaseUrl),
-  title: "Kavindi & Dineth — Mangala Perahera Wedding Invitation",
+  title: "Kavindi & Dineth — Ivory Nilame Kandyan Wedding Invitation",
   description:
-    "You are warmly invited to celebrate the wedding and Poruwa ceremony of Kavindi Bandara & Dineth Wijesinghe on Saturday, 14 August 2027 at Hotel Yapahuwa Paradise, Maho.",
+    "Tap the pearl seal to open our Kandyan wedding invitation · Saturday, 14 August 2027 · Poruwa at 9:42 AM · Hotel Yapahuwa Paradise, Maho.",
   openGraph: {
-    title: "Kavindi & Dineth — Wedding Invitation",
+    title: "Kavindi & Dineth — Kandyan Wedding Invitation",
     description:
-      "Tap to open our Mangala Perahera wedding invitation · Saturday, 14 August 2027 · Hotel Yapahuwa Paradise, Maho.",
+      "Saturday, 14 August 2027 · Poruwa Ceremony at 9:42 AM · Hotel Yapahuwa Paradise, Maho.",
     type: "website",
   },
 };
@@ -42,11 +42,11 @@ export default function RootLayout({
         />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marcellus&family=Noto+Serif+Sinhala:wght@400;500;600;700&family=Pinyon+Script&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Noto+Serif+Sinhala:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased bg-[#2A0209] text-[#F6E7C8] selection:bg-[#E5C48E]/30 selection:text-[#F6E7C8]">
+      <body className="antialiased bg-[#E8E0D1] text-[#463E36] selection:bg-[#A98A4A]/20 selection:text-[#463E36]">
         {children}
       </body>
     </html>

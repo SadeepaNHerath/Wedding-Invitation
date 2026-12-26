@@ -1,20 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --mp-velvet: #2a0209;
-  --mp-cloth: #4a0412;
-  --mp-crimson: #6e071b;
-  --mp-crimson-bright: #85061f;
-  --mp-cream: #efe6cd;
-  --mp-cream-light: #f6eed9;
-  --mp-gold: #e5c48e;
-  --mp-gold-deep: #c29b52;
-  --mp-ink-dark: #3a1410;
-  --mp-ink-light: #f6e7c8;
+  --nl-ivory: #fbf8f1;
+  --nl-linen: #f4ede0;
+  --nl-gold: #a98a4a;
+  --nl-gold-light: #dfc487;
+  --nl-ink: #463e36;
+  --nl-maroon: #61202c;
 
-  --font-pinyon: "Pinyon Script", "Snell Roundhand", cursive;
-  --font-marcellus: "Marcellus", "Cinzel", Georgia, serif;
-  --font-garamond: "EB Garamond", Georgia, serif;
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", "Snell Roundhand", cursive;
+  --font-mont: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-si-display: "Abhaya Libre", "Noto Serif Sinhala", serif;
   --font-si-body: "Noto Serif Sinhala", "Abhaya Libre", serif;
 }
@@ -22,25 +18,22 @@
 html,
 body {
   min-height: 100%;
-  background-color: var(--mp-velvet);
-  color: var(--mp-ink-light);
-  font-family: var(--font-garamond);
-  overflow-x: hidden;
+  background-color: #e8e0d1;
+  color: var(--nl-ink);
+  font-family: var(--font-cormorant);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* =========================================================
-   TYPOGRAPHY HELPERS
-   ========================================================= */
-.font-pinyon {
-  font-family: var(--font-pinyon);
+.font-cormorant {
+  font-family: var(--font-cormorant);
 }
-.font-marcellus {
-  font-family: var(--font-marcellus);
+.font-script {
+  font-family: var(--font-script);
 }
-.font-garamond {
-  font-family: var(--font-garamond);
+.font-mont {
+  font-family: var(--font-mont);
 }
 .font-si-display {
   font-family: var(--font-si-display);
@@ -53,519 +46,120 @@ body {
   text-transform: none !important;
 }
 
-/* Hide scrollbars cleanly for horizontal gallery */
-.mp-no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.mp-no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* =========================================================
-   PHYSICAL CRAFT SURFACES (Silk Cloth, Parchment, Wood)
-   ========================================================= */
-.mp-silk-cloth {
-  background-color: var(--mp-cloth);
+/* Warm pearlescent ivory linen cardstock surface */
+.nl-linen-card {
+  background-color: var(--nl-ivory);
   background-image:
-    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(155, 22, 46, 0.28), transparent 60%),
-    radial-gradient(ellipse 90% 45% at 50% 100%, rgba(28, 1, 6, 0.55), transparent 60%),
+    radial-gradient(ellipse 85% 55% at 50% 15%, rgba(255, 253, 247, 0.85), transparent 65%),
+    radial-gradient(ellipse 85% 60% at 50% 100%, rgba(196, 174, 134, 0.16), transparent 70%),
     repeating-linear-gradient(
-      45deg,
-      rgba(255, 232, 198, 0.018) 0px,
-      rgba(255, 232, 198, 0.018) 1px,
+      0deg,
+      rgba(169, 138, 74, 0.025) 0px,
+      rgba(169, 138, 74, 0.025) 1px,
       transparent 1px,
-      transparent 5px
+      transparent 4px
     ),
     repeating-linear-gradient(
-      -45deg,
-      rgba(20, 0, 4, 0.06) 0px,
-      rgba(20, 0, 4, 0.06) 1px,
+      90deg,
+      rgba(70, 62, 54, 0.018) 0px,
+      rgba(70, 62, 54, 0.018) 1px,
       transparent 1px,
-      transparent 6px
+      transparent 5px
     );
 }
 
-.mp-card-maroon {
-  background-color: #6b0719;
-  background-image:
-    radial-gradient(ellipse 85% 65% at 50% 25%, rgba(155, 22, 46, 0.42), transparent 70%),
-    radial-gradient(rgba(229, 196, 142, 0.04) 0.75px, transparent 0.75px),
-    linear-gradient(180deg, rgba(133, 6, 31, 0.4) 0%, rgba(66, 3, 14, 0.55) 100%);
-  background-size: 100% 100%, 16px 16px, 100% 100%;
-  box-shadow:
-    0 20px 44px -14px rgba(10, 0, 2, 0.75),
-    0 6px 16px -4px rgba(10, 0, 2, 0.45),
-    inset 0 0 0 1px rgba(229, 196, 142, 0.28);
+/* Slow circular rotation for the two corner Kandyan gold Mandalas */
+@keyframes nlSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes nlSpinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
 }
 
-.mp-card-cream {
-  background-color: var(--mp-cream);
-  background-image:
-    radial-gradient(ellipse 90% 60% at 50% 18%, rgba(255, 251, 240, 0.65), transparent 65%),
-    radial-gradient(rgba(110, 7, 27, 0.045) 0.75px, transparent 0.75px),
-    radial-gradient(rgba(194, 155, 82, 0.08) 0.75px, transparent 0.75px),
-    linear-gradient(170deg, rgba(255, 252, 244, 0.4) 0%, rgba(218, 200, 162, 0.28) 100%);
-  background-size: 100% 100%, 15px 15px, 23px 23px, 100% 100%;
-  background-position: 0 0, 0 0, 7px 11px, 0 0;
-  box-shadow:
-    0 20px 44px -14px rgba(10, 0, 2, 0.72),
-    0 6px 16px -4px rgba(10, 0, 2, 0.4),
-    inset 0 0 0 1px rgba(133, 6, 31, 0.22),
-    inset 0 0 32px rgba(168, 134, 82, 0.16);
+.nl-spin-cw {
+  animation: nlSpinCW 58s linear infinite;
+  transform-origin: center center;
+}
+.nl-spin-ccw {
+  animation: nlSpinCCW 64s linear infinite;
+  transform-origin: center center;
+}
+.nl-spin-cw-ultra {
+  animation: nlSpinCW 95s linear infinite;
+  transform-origin: center center;
 }
 
-.mp-wood-coin {
-  background: radial-gradient(
-    circle at 32% 28%,
-    #f3e3c2 0%,
-    #e2ca9b 52%,
-    #c6a36a 100%
-  );
-  border: 1.5px solid #8a6234;
-  box-shadow:
-    0 6px 14px rgba(18, 2, 4, 0.42),
-    inset 0 1.5px 2px rgba(255, 250, 235, 0.75),
-    inset 0 -2px 4px rgba(74, 33, 22, 0.28);
-}
-
-.mp-wood-plank {
-  background: linear-gradient(
-    180deg,
-    #f2e1be 0%,
-    #e3cb9d 48%,
-    #cfb079 100%
-  );
-  border: 1px solid #8a6234;
-  border-radius: 2px;
-  clip-path: polygon(
-    10px 0%,
-    calc(100% - 10px) 0%,
-    100% 50%,
-    calc(100% - 10px) 100%,
-    10px 100%,
-    0% 50%
-  );
-  box-shadow:
-    0 6px 14px rgba(58, 20, 16, 0.22),
-    inset 0 1px 0 rgba(255, 250, 234, 0.7);
-}
-
-.mp-wood-drop {
-  filter: drop-shadow(3px 7px 6px rgba(12, 0, 3, 0.58));
-}
-
-/* =========================================================
-   SIGNATURE MANGALA PERAHERA LIVING MOTION (FORWARD MARCH!)
-   ========================================================= */
-@keyframes mpParadeScrollForward {
+/* Falling & swaying ivory/gold jasmine petals */
+@keyframes nlPetalFall {
   0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0%, 0, 0);
-  }
-}
-
-.mp-parade-track {
-  animation: mpParadeScrollForward 30s linear infinite;
-  will-change: transform;
-}
-
-/* --- CEREMONIAL TUSKER (Aliya): real heavy alternating 1-2 footsteps --- */
-@keyframes mpTuskerBodyGait {
-  0% {
-    transform: translate3d(0, 0px, 0) rotate(-1.1deg);
-  }
-  25% {
-    transform: translate3d(1px, -3.5px, 0) rotate(0.9deg);
-  }
-  50% {
-    transform: translate3d(0, 0.5px, 0) rotate(1.4deg);
-  }
-  75% {
-    transform: translate3d(-1px, -3px, 0) rotate(-0.6deg);
-  }
-  100% {
-    transform: translate3d(0, 0px, 0) rotate(-1.1deg);
-  }
-}
-
-@keyframes mpTuskerBackStride {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-5.5deg);
-  }
-  50% {
-    transform: translate3d(3px, -4px, 0) rotate(5.5deg);
-  }
-}
-
-@keyframes mpTuskerFrontStride {
-  0%, 100% {
-    transform: translate3d(3px, -4px, 0) rotate(5.5deg);
-  }
-  50% {
-    transform: translate3d(-1px, 0, 0) rotate(-5.5deg);
-  }
-}
-
-@keyframes mpTuskerShadow {
-  0%, 100% {
-    transform: translateX(-52%) scaleX(0.96);
-    opacity: 0.62;
-  }
-  50% {
-    transform: translateX(-47%) scaleX(1.04);
-    opacity: 0.72;
-  }
-}
-
-.mp-tusker-body {
-  clip-path: inset(0 0 24% 0);
-  transform-origin: 50% 72%;
-  animation: mpTuskerBodyGait 1.85s ease-in-out infinite;
-}
-.mp-tusker-leg-back {
-  clip-path: inset(66% 48% 0 0);
-  transform-origin: 28% 66%;
-  animation: mpTuskerBackStride 1.85s ease-in-out infinite;
-}
-.mp-tusker-leg-front {
-  clip-path: inset(66% 0 0 46%);
-  transform-origin: 68% 66%;
-  animation: mpTuskerFrontStride 1.85s ease-in-out infinite;
-}
-.mp-shadow-tusker {
-  animation: mpTuskerShadow 1.85s ease-in-out infinite;
-}
-
-/* --- DRUMMERS (Berakarayo): energetic double-hit Geta Bera drumming --- */
-@keyframes mpDrummerUpperHit {
-  0% {
-    transform: translate3d(0, 0px, 0) rotate(-2.5deg);
-  }
-  18% {
-    transform: translate3d(2px, -3px, 0) rotate(4.2deg);
-  }
-  34% {
-    transform: translate3d(0px, -0.5px, 0) rotate(-1.2deg);
-  }
-  52% {
-    transform: translate3d(2.5px, -3.5px, 0) rotate(4.8deg);
-  }
-  74% {
-    transform: translate3d(-1px, 0px, 0) rotate(-3.2deg);
-  }
-  100% {
-    transform: translate3d(0, 0px, 0) rotate(-2.5deg);
-  }
-}
-
-@keyframes mpMarchLegs {
-  0%, 100% {
-    transform: skewX(-6deg) translateY(0px);
-  }
-  50% {
-    transform: skewX(6deg) translateY(-2.5px);
-  }
-}
-
-@keyframes mpBeatRing {
-  0%, 12% {
-    transform: scale(0.35);
+    transform: translate3d(0, -10px, 0) rotate(0deg);
     opacity: 0;
   }
-  20% {
-    transform: scale(0.75);
+  12% {
     opacity: 0.78;
   }
-  42% {
-    transform: scale(1.65);
-    opacity: 0;
-  }
-  50% {
-    transform: scale(0.35);
-    opacity: 0;
-  }
-  56% {
-    transform: scale(0.8);
-    opacity: 0.85;
-  }
-  82%, 100% {
-    transform: scale(1.85);
-    opacity: 0;
-  }
-}
-
-.mp-drummer-upper {
-  clip-path: inset(0 0 36% 0);
-  transform-origin: 48% 60%;
-  animation: mpDrummerUpperHit 0.92s cubic-bezier(0.32, 0.08, 0.42, 1) infinite;
-}
-.mp-drummer-upper-alt {
-  clip-path: inset(0 0 36% 0);
-  transform-origin: 48% 60%;
-  animation: mpDrummerUpperHit 0.92s cubic-bezier(0.32, 0.08, 0.42, 1) 0.46s infinite;
-}
-.mp-march-legs {
-  clip-path: inset(56% 0 0 0);
-  transform-origin: 50% 62%;
-  animation: mpMarchLegs 0.92s ease-in-out infinite;
-}
-.mp-march-legs-alt {
-  clip-path: inset(56% 0 0 0);
-  transform-origin: 50% 62%;
-  animation: mpMarchLegs 0.92s ease-in-out 0.46s infinite;
-}
-.mp-beat-ring {
-  animation: mpBeatRing 0.92s ease-out infinite;
-}
-.mp-beat-ring-alt {
-  animation: mpBeatRing 0.92s ease-out 0.46s infinite;
-}
-
-/* --- VES DANCERS: expressive Kandyan sway, twist & rhythmic leap --- */
-@keyframes mpDancerUpper {
-  0% {
-    transform: translate3d(-2px, 0px, 0) rotate(-6.5deg) scaleX(0.98);
-  }
-  25% {
-    transform: translate3d(0px, -8.5px, 0) rotate(0deg) scaleX(1.03);
-  }
-  50% {
-    transform: translate3d(2px, 0.5px, 0) rotate(6.5deg) scaleX(0.98);
-  }
-  75% {
-    transform: translate3d(0px, -7px, 0) rotate(0deg) scaleX(1.03);
+  88% {
+    opacity: 0.68;
   }
   100% {
-    transform: translate3d(-2px, 0px, 0) rotate(-6.5deg) scaleX(0.98);
+    transform: translate3d(0, 108vh, 0) rotate(320deg);
+    opacity: 0;
   }
 }
 
-@keyframes mpDancerLower {
-  0%, 50%, 100% {
-    transform: translate3d(0, 1px, 0) scaleY(0.92) scaleX(1.05);
-  }
-  25%, 75% {
-    transform: translate3d(0, -6.5px, 0) scaleY(1.04) scaleX(0.96);
-  }
-}
-
-@keyframes mpDanceShadow {
-  0%, 50%, 100% {
-    transform: translateX(-50%) scaleX(1.08);
-    opacity: 0.62;
-  }
-  25%, 75% {
-    transform: translateX(-50%) scaleX(0.76);
-    opacity: 0.34;
-  }
-}
-
-.mp-dancer-upper {
-  clip-path: inset(0 0 42% 0);
-  transform-origin: 50% 56%;
-  animation: mpDancerUpper 1.2s ease-in-out infinite;
-}
-.mp-dancer-upper-alt {
-  clip-path: inset(0 0 42% 0);
-  transform-origin: 50% 56%;
-  animation: mpDancerUpper 1.2s ease-in-out 0.6s infinite;
-}
-.mp-dancer-lower {
-  clip-path: inset(50% 0 0 0);
-  transform-origin: 50% 100%;
-  animation: mpDancerLower 1.2s ease-in-out infinite;
-}
-.mp-dancer-lower-alt {
-  clip-path: inset(50% 0 0 0);
-  transform-origin: 50% 100%;
-  animation: mpDancerLower 1.2s ease-in-out 0.6s infinite;
-}
-.mp-shadow-dance {
-  animation: mpDanceShadow 1.2s ease-in-out infinite;
-}
-.mp-shadow-dance-alt {
-  animation: mpDanceShadow 1.2s ease-in-out 0.6s infinite;
-}
-
-/* --- SUPPORTING TROUPE: Sesath, Conch, Palanquin --- */
-@keyframes mpSesathMarch {
+@keyframes nlPetalSway {
   0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-3.5deg);
+    transform: translateX(-14px) rotate(-18deg);
   }
   50% {
-    transform: translate3d(0, -4px, 0) rotate(3.8deg);
+    transform: translateX(14px) rotate(18deg);
   }
 }
 
-@keyframes mpConchMarch {
+.nl-petal-fall {
+  animation: nlPetalFall 16s linear infinite;
+}
+.nl-petal-sway {
+  animation: nlPetalSway 4.2s ease-in-out infinite;
+}
+
+/* Equalizer bars inside audio toggle */
+@keyframes nlEqPulse {
   0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-2.5deg);
-  }
-  45% {
-    transform: translate3d(0, -3.5px, 0) rotate(1.5deg);
-  }
-  70% {
-    transform: translate3d(0, -1px, 0) rotate(-4deg);
-  }
-}
-
-@keyframes mpPalanquinGlide {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-1.2deg);
-  }
-  25% {
-    transform: translate3d(0, -3.5px, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(0, 0, 0) rotate(1.2deg);
-  }
-  75% {
-    transform: translate3d(0, -3.5px, 0) rotate(0deg);
-  }
-}
-
-/* Legacy helpers kept for OpeningGate & Dress Code cutouts */
-@keyframes mpTuskerWalk {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-1deg);
-  }
-  50% {
-    transform: translate3d(0, -4px, 0) rotate(1.2deg);
-  }
-}
-
-@keyframes mpDrumBeat {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-2deg);
-  }
-  25% {
-    transform: translate3d(1.5px, -3.5px, 0) rotate(3.8deg);
-  }
-  50% {
-    transform: translate3d(0, 0, 0) rotate(-1.5deg);
-  }
-  75% {
-    transform: translate3d(1.5px, -3px, 0) rotate(3.5deg);
-  }
-}
-
-@keyframes mpDanceSpring {
-  0%, 100% {
-    transform: translate3d(-2px, 0, 0) rotate(-5deg) scaleY(0.95);
-  }
-  25% {
-    transform: translate3d(0, -8px, 0) rotate(0deg) scaleY(1.04);
-  }
-  50% {
-    transform: translate3d(2px, 0, 0) rotate(5deg) scaleY(0.95);
-  }
-  75% {
-    transform: translate3d(0, -7px, 0) rotate(0deg) scaleY(1.04);
-  }
-}
-
-.mp-step-sesath {
-  transform-origin: center bottom;
-  animation: mpSesathMarch 1.85s ease-in-out infinite;
-}
-.mp-step-conch {
-  transform-origin: center bottom;
-  animation: mpConchMarch 2.1s ease-in-out infinite;
-}
-.mp-step-palanquin {
-  transform-origin: center bottom;
-  animation: mpPalanquinGlide 1.8s ease-in-out infinite;
-}
-.mp-step-tusker {
-  transform-origin: center bottom;
-  animation: mpTuskerWalk 1.85s ease-in-out infinite;
-}
-.mp-step-drum {
-  transform-origin: center bottom;
-  animation: mpDrumBeat 0.92s ease-in-out infinite;
-}
-.mp-step-drum-alt {
-  transform-origin: center bottom;
-  animation: mpDrumBeat 0.92s ease-in-out 0.46s infinite;
-}
-.mp-step-dance {
-  transform-origin: center bottom;
-  animation: mpDanceSpring 1.2s ease-in-out infinite;
-}
-.mp-step-sway {
-  transform-origin: center bottom;
-  animation: mpSesathMarch 2.0s ease-in-out infinite;
-}
-.mp-step-a {
-  transform-origin: center bottom;
-  animation: mpConchMarch 1.8s ease-in-out infinite;
-}
-
-@keyframes mpEqPulse {
-  0%, 100% {
-    transform: scaleY(0.45);
+    transform: scaleY(0.4);
   }
   50% {
     transform: scaleY(1);
   }
 }
-
-.mp-eq-bar {
+.nl-eq-bar {
   transform-origin: bottom;
-  animation: mpEqPulse 0.9s ease-in-out infinite;
+  animation: nlEqPulse 0.9s ease-in-out infinite;
 }
-.mp-eq-bar-2 {
+.nl-eq-bar-2 {
   animation-delay: 0.25s;
 }
-.mp-eq-bar-3 {
+.nl-eq-bar-3 {
   animation-delay: 0.5s;
 }
 
-@keyframes mpSlowGlow {
-  0%, 100% {
-    transform: rotate(-1deg);
-  }
-  50% {
-    transform: rotate(1deg);
-  }
-}
-
-.mp-slow-spin-subtle {
-  animation: mpSlowGlow 8s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .mp-parade-track,
-  .mp-tusker-body,
-  .mp-tusker-leg-back,
-  .mp-tusker-leg-front,
-  .mp-shadow-tusker,
-  .mp-drummer-upper,
-  .mp-drummer-upper-alt,
-  .mp-march-legs,
-  .mp-march-legs-alt,
-  .mp-beat-ring,
-  .mp-beat-ring-alt,
-  .mp-dancer-upper,
-  .mp-dancer-upper-alt,
-  .mp-dancer-lower,
-  .mp-dancer-lower-alt,
-  .mp-shadow-dance,
-  .mp-shadow-dance-alt,
-  .mp-step-sesath,
-  .mp-step-conch,
-  .mp-step-tusker,
-  .mp-step-drum,
-  .mp-step-drum-alt,
-  .mp-step-dance,
-  .mp-step-sway,
-  .mp-step-a,
-  .mp-step-palanquin,
-  .mp-eq-bar,
-  .mp-slow-spin-subtle {
+  .nl-spin-cw,
+  .nl-spin-ccw,
+  .nl-spin-cw-ultra,
+  .nl-petal-fall,
+  .nl-petal-sway,
+  .nl-eq-bar {
     animation: none !important;
   }
 }
