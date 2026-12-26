@@ -1,355 +1,313 @@
 @import "tailwindcss";
 
 :root {
-  /* Mode 1: Kandyan Pearl */
-  --pearl-ivory: #f6f2e8;
-  --pearl-warm: #ede7d9;
-  --champagne-desk: #ddd5c7;
-  --champagne-deep: #ccc2b0;
-  --antique-gold: #b48a3c;
-  --gold-bright: #d9b664;
-  --gold-deep: #856120;
-  --silver-filigree: #b9b2a4;
-  --charcoal-ink: #242220;
-  --ink-soft: #4e4943;
-  --maroon-nilame: #61202c;
+  --mp-velvet: #2a0209;
+  --mp-cloth: #4a0412;
+  --mp-crimson: #6e071b;
+  --mp-crimson-bright: #85061f;
+  --mp-cream: #efe6cd;
+  --mp-cream-light: #f6eed9;
+  --mp-gold: #e5c48e;
+  --mp-gold-deep: #c29b52;
+  --mp-ink-dark: #3a1410;
+  --mp-ink-light: #f6e7c8;
 
-  /* Font Stacks */
-  --font-sinhala-serif: "Noto Serif Sinhala", "Abhaya Libre", "Sinhala Sangam MN", serif;
-  --font-sinhala-display: "Abhaya Libre", "Noto Serif Sinhala", "Sinhala Sangam MN", serif;
-  --font-english-serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
-  --font-script: "Great Vibes", "Snell Roundhand", cursive;
-  --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-bodoni: "Bodoni Moda", Georgia, serif;
-  --font-dm: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-fraunces: "Fraunces", Georgia, serif;
-  --font-oswald: "Oswald", "Arial Narrow", sans-serif;
-  --font-baskerville: "Libre Baskerville", Georgia, serif;
-  --font-playfair: "Playfair Display", Georgia, serif;
-  --font-newsreader: "Newsreader", Georgia, serif;
-}
-
-@theme inline {
-  --color-pearl-ivory: var(--pearl-ivory);
-  --color-pearl-warm: var(--pearl-warm);
-  --color-champagne-desk: var(--champagne-desk);
-  --color-champagne-deep: var(--champagne-deep);
-  --color-antique-gold: var(--antique-gold);
-  --color-gold-bright: var(--gold-bright);
-  --color-gold-deep: var(--gold-deep);
-  --color-silver-filigree: var(--silver-filigree);
-  --color-charcoal-ink: var(--charcoal-ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-maroon-nilame: var(--maroon-nilame);
+  --font-pinyon: "Pinyon Script", "Snell Roundhand", cursive;
+  --font-marcellus: "Marcellus", "Cinzel", Georgia, serif;
+  --font-garamond: "EB Garamond", Georgia, serif;
+  --font-si-display: "Abhaya Libre", "Noto Serif Sinhala", serif;
+  --font-si-body: "Noto Serif Sinhala", "Abhaya Libre", serif;
 }
 
 html,
 body {
   min-height: 100%;
-  background-color: var(--champagne-desk);
-  color: var(--charcoal-ink);
-  font-family: var(--font-ui);
+  background-color: var(--mp-velvet);
+  color: var(--mp-ink-light);
+  font-family: var(--font-garamond);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 /* =========================================================
-   MODE 1: KANDYAN PEARL (Silk Tabletop + Pearlescent Card)
+   TYPOGRAPHY HELPERS
    ========================================================= */
-.bg-silk-desk {
-  background-color: var(--champagne-desk);
+.font-pinyon {
+  font-family: var(--font-pinyon);
+}
+.font-marcellus {
+  font-family: var(--font-marcellus);
+}
+.font-garamond {
+  font-family: var(--font-garamond);
+}
+.font-si-display {
+  font-family: var(--font-si-display);
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+.font-si-body {
+  font-family: var(--font-si-body);
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* Hide scrollbars cleanly for horizontal gallery */
+.mp-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.mp-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =========================================================
+   PHYSICAL CRAFT SURFACES (Silk Cloth, Parchment, Wood)
+   ========================================================= */
+.mp-silk-cloth {
+  background-color: var(--mp-cloth);
   background-image:
-    radial-gradient(ellipse 80% 60% at 50% 18%, rgba(255, 252, 245, 0.55), transparent 65%),
-    radial-gradient(ellipse 90% 70% at 50% 95%, rgba(145, 128, 106, 0.25), transparent 70%),
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(155, 22, 46, 0.28), transparent 60%),
+    radial-gradient(ellipse 90% 45% at 50% 100%, rgba(28, 1, 6, 0.55), transparent 60%),
     repeating-linear-gradient(
       45deg,
-      rgba(255, 255, 255, 0.04) 0px,
-      rgba(255, 255, 255, 0.04) 1px,
+      rgba(255, 232, 198, 0.018) 0px,
+      rgba(255, 232, 198, 0.018) 1px,
       transparent 1px,
       transparent 5px
-    );
-}
-
-.cardstock-pearl {
-  background-color: var(--pearl-ivory);
-  background-image:
-    linear-gradient(
-      128deg,
-      rgba(255, 255, 255, 0.72) 0%,
-      rgba(246, 242, 232, 0.35) 38%,
-      rgba(229, 219, 198, 0.38) 68%,
-      rgba(255, 253, 246, 0.65) 100%
     ),
-    radial-gradient(rgba(180, 138, 60, 0.08) 0.75px, transparent 0.75px),
-    radial-gradient(rgba(255, 255, 255, 0.8) 0.75px, transparent 0.75px);
-  background-size: 100% 100%, 18px 18px, 26px 26px;
-  background-position: 0 0, 0 0, 9px 11px;
-  box-shadow:
-    0 26px 65px -18px rgba(45, 36, 24, 0.34),
-    0 8px 22px -6px rgba(45, 36, 24, 0.16),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.82),
-    inset 0 0 28px rgba(196, 174, 134, 0.16);
-}
-
-/* =========================================================
-   MODE 2: 35MM CONTACT SHEET (Darkroom Light Table + Baryta)
-   ========================================================= */
-.bg-darkroom-stage {
-  background-color: #21201e;
-  background-image:
-    radial-gradient(ellipse 75% 50% at 50% 15%, rgba(255, 248, 234, 0.06), transparent 65%),
-    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
-  background-size: 100% 100%, 24px 24px;
-}
-
-.baryta-print {
-  background-color: #f6f4ef;
-  box-shadow:
-    0 30px 70px -20px rgba(0, 0, 0, 0.65),
-    0 2px 8px rgba(0, 0, 0, 0.28),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.9);
-}
-
-.film-sprocket-row {
-  background-image: repeating-linear-gradient(
-    90deg,
-    transparent 0px,
-    transparent 6px,
-    rgba(246, 244, 239, 0.24) 6px,
-    rgba(246, 244, 239, 0.24) 15px,
-    transparent 15px,
-    transparent 24px
-  );
-}
-
-/* =========================================================
-   MODE 3: VELLUM GATEFOLD (Couture Cotton + Frosted Vellum)
-   ========================================================= */
-.bg-couture-stone {
-  background-color: #d7d4cc;
-  background-image:
-    radial-gradient(ellipse 80% 55% at 50% 20%, rgba(255, 255, 252, 0.45), transparent 68%),
-    radial-gradient(rgba(35, 48, 40, 0.04) 0.75px, transparent 0.75px);
-  background-size: 100% 100%, 20px 20px;
-}
-
-.cotton-600gsm {
-  background-color: #efece4;
-  background-image:
-    radial-gradient(rgba(35, 48, 40, 0.05) 0.6px, transparent 0.6px),
-    radial-gradient(rgba(255, 255, 255, 0.7) 0.6px, transparent 0.6px);
-  background-size: 14px 14px, 21px 21px;
-  background-position: 0 0, 7px 9px;
-  box-shadow:
-    0 28px 65px -20px rgba(26, 36, 30, 0.3),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.78),
-    inset 0 0 34px rgba(176, 170, 158, 0.22);
-}
-
-.vellum-door {
-  background: linear-gradient(
-    145deg,
-    rgba(253, 252, 248, 0.84) 0%,
-    rgba(242, 239, 231, 0.76) 55%,
-    rgba(232, 228, 218, 0.82) 100%
-  );
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.68),
-    0 8px 24px rgba(32, 42, 36, 0.14);
-}
-
-.letterpress-text {
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85), 0 -0.5px 0 rgba(25, 34, 28, 0.12);
-}
-
-/* =========================================================
-   MODE 4: CEYLON BOTANICAL PRESS (Handmade Oatmeal Paper)
-   ========================================================= */
-.bg-botanical-linen {
-  background-color: #cfc9bc;
-  background-image:
-    radial-gradient(ellipse 75% 55% at 50% 15%, rgba(252, 248, 239, 0.45), transparent 65%),
     repeating-linear-gradient(
-      0deg,
-      rgba(42, 62, 48, 0.025) 0px,
-      rgba(42, 62, 48, 0.025) 1px,
+      -45deg,
+      rgba(20, 0, 4, 0.06) 0px,
+      rgba(20, 0, 4, 0.06) 1px,
       transparent 1px,
-      transparent 4px
+      transparent 6px
     );
 }
 
-.handmade-oatmeal {
-  background-color: #f2ece0;
+.mp-card-maroon {
+  background-color: #6b0719;
   background-image:
-    radial-gradient(rgba(122, 99, 68, 0.1) 0.9px, transparent 0.9px),
-    radial-gradient(rgba(42, 62, 48, 0.07) 0.7px, transparent 0.7px),
-    linear-gradient(160deg, rgba(255, 252, 244, 0.55) 0%, rgba(226, 216, 198, 0.25) 100%);
-  background-size: 22px 22px, 31px 31px, 100% 100%;
-  background-position: 0 0, 11px 15px, 0 0;
+    radial-gradient(ellipse 85% 65% at 50% 25%, rgba(155, 22, 46, 0.42), transparent 70%),
+    radial-gradient(rgba(229, 196, 142, 0.04) 0.75px, transparent 0.75px),
+    linear-gradient(180deg, rgba(133, 6, 31, 0.4) 0%, rgba(66, 3, 14, 0.55) 100%);
+  background-size: 100% 100%, 16px 16px, 100% 100%;
   box-shadow:
-    0 22px 46px -16px rgba(42, 34, 24, 0.28),
-    0 4px 12px rgba(42, 34, 24, 0.1),
-    inset 0 0 0 1px rgba(255, 252, 245, 0.7);
+    0 20px 44px -14px rgba(10, 0, 2, 0.75),
+    0 6px 16px -4px rgba(10, 0, 2, 0.45),
+    inset 0 0 0 1px rgba(229, 196, 142, 0.28);
 }
 
-/* =========================================================
-   MODE 5: MAHO EXPRESS TICKET (Vintage Ceylon Railway Buff)
-   ========================================================= */
-.bg-railway-table {
-  background-color: #2b2421;
+.mp-card-cream {
+  background-color: var(--mp-cream);
   background-image:
-    radial-gradient(ellipse 75% 55% at 50% 16%, rgba(166, 125, 51, 0.14), transparent 66%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.015) 0px,
-      rgba(255, 255, 255, 0.015) 1px,
-      transparent 1px,
-      transparent 8px
-    );
-}
-
-.railway-buff {
-  background-color: #f2ead6;
-  background-image:
-    radial-gradient(rgba(117, 34, 43, 0.05) 0.75px, transparent 0.75px),
-    linear-gradient(180deg, rgba(255, 252, 244, 0.5) 0%, rgba(218, 204, 174, 0.35) 100%);
-  background-size: 16px 16px, 100% 100%;
+    radial-gradient(ellipse 90% 60% at 50% 18%, rgba(255, 251, 240, 0.65), transparent 65%),
+    radial-gradient(rgba(110, 7, 27, 0.045) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(194, 155, 82, 0.08) 0.75px, transparent 0.75px),
+    linear-gradient(170deg, rgba(255, 252, 244, 0.4) 0%, rgba(218, 200, 162, 0.28) 100%);
+  background-size: 100% 100%, 15px 15px, 23px 23px, 100% 100%;
+  background-position: 0 0, 0 0, 7px 11px, 0 0;
   box-shadow:
-    0 26px 60px -18px rgba(10, 6, 4, 0.58),
-    inset 0 0 0 1px rgba(158, 118, 48, 0.35);
+    0 20px 44px -14px rgba(10, 0, 2, 0.72),
+    0 6px 16px -4px rgba(10, 0, 2, 0.4),
+    inset 0 0 0 1px rgba(133, 6, 31, 0.22),
+    inset 0 0 32px rgba(168, 134, 82, 0.16);
 }
 
-/* =========================================================
-   MODE 6: THE WAYAMBA GAZETTE (Warm European Newsprint)
-   ========================================================= */
-.bg-press-desk {
-  background-color: #d4cfc4;
-  background-image:
-    radial-gradient(ellipse 80% 60% at 50% 18%, rgba(255, 253, 248, 0.4), transparent 65%),
-    radial-gradient(rgba(23, 22, 21, 0.04) 0.7px, transparent 0.7px);
-  background-size: 100% 100%, 18px 18px;
-}
-
-.newsprint-sheet {
-  background-color: #efebe0;
-  background-image:
-    radial-gradient(rgba(23, 22, 21, 0.065) 0.65px, transparent 0.65px),
-    linear-gradient(90deg, rgba(23, 22, 21, 0.04) 0%, transparent 4%, transparent 96%, rgba(23, 22, 21, 0.03) 100%);
-  background-size: 12px 12px, 100% 100%;
-  box-shadow:
-    0 26px 60px -20px rgba(23, 22, 21, 0.36),
-    2px 2px 0 #e3ded1,
-    5px 5px 0 #d6d0c2;
-}
-
-/* =========================================================
-   SHARED MOTION, 3D & TYPOGRAPHY UTILITIES
-   ========================================================= */
-@keyframes pearlSheen {
-  0% {
-    transform: translateX(-140%) skewX(-18deg);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.45;
-  }
-  65% {
-    opacity: 0.2;
-  }
-  100% {
-    transform: translateX(240%) skewX(-18deg);
-    opacity: 0;
-  }
-}
-
-.pearl-sheen-bar {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  width: 48%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 252, 238, 0.55) 45%,
-    rgba(217, 182, 100, 0.16) 55%,
-    transparent
+.mp-wood-coin {
+  background: radial-gradient(
+    circle at 32% 28%,
+    #f3e3c2 0%,
+    #e2ca9b 52%,
+    #c6a36a 100%
   );
-  animation: pearlSheen 9s ease-in-out infinite;
+  border: 1.5px solid #8a6234;
+  box-shadow:
+    0 6px 14px rgba(18, 2, 4, 0.42),
+    inset 0 1.5px 2px rgba(255, 250, 235, 0.75),
+    inset 0 -2px 4px rgba(74, 33, 22, 0.28);
 }
 
-.perspective-1400 {
-  perspective: 1400px;
+.mp-wood-plank {
+  background: linear-gradient(
+    180deg,
+    #f2e1be 0%,
+    #e3cb9d 48%,
+    #cfb079 100%
+  );
+  border: 1px solid #8a6234;
+  border-radius: 2px;
+  clip-path: polygon(
+    10px 0%,
+    calc(100% - 10px) 0%,
+    100% 50%,
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0% 50%
+  );
+  box-shadow:
+    0 6px 14px rgba(58, 20, 16, 0.22),
+    inset 0 1px 0 rgba(255, 250, 234, 0.7);
 }
 
-.preserve-3d {
-  transform-style: preserve-3d;
+.mp-wood-drop {
+  filter: drop-shadow(3px 7px 6px rgba(12, 0, 3, 0.58));
 }
 
-.backface-hidden {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.font-si-body {
-  font-family: var(--font-sinhala-serif);
-}
-.font-si-name {
-  font-family: var(--font-sinhala-display);
-}
-.font-en-serif {
-  font-family: var(--font-english-serif);
-}
-.font-en-script {
-  font-family: var(--font-script);
-}
-.font-bodoni {
-  font-family: var(--font-bodoni);
-}
-.font-dm {
-  font-family: var(--font-dm);
-}
-.font-fraunces {
-  font-family: var(--font-fraunces);
-}
-.font-oswald {
-  font-family: var(--font-oswald);
-}
-.font-baskerville {
-  font-family: var(--font-baskerville);
-}
-.font-playfair {
-  font-family: var(--font-playfair);
-}
-.font-newsreader {
-  font-family: var(--font-newsreader);
-}
-
-@keyframes inkWriteReveal {
+/* =========================================================
+   SIGNATURE MANGALA PERAHERA LIVING MOTION
+   ========================================================= */
+@keyframes mpParadeScroll {
   0% {
-    clip-path: inset(0 100% 0 0);
-    opacity: 0.3;
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    clip-path: inset(0 0% 0 0);
-    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-.animate-ink-write {
-  animation: inkWriteReveal 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+.mp-parade-track {
+  animation: mpParadeScroll 34s linear infinite;
+  will-change: transform;
 }
 
-@keyframes gentleGoldPulse {
+@keyframes mpTuskerWalk {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(217, 182, 100, 0.45);
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(0, -3px, 0) rotate(-0.8deg);
   }
   50% {
-    box-shadow: 0 0 0 14px rgba(217, 182, 100, 0);
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  75% {
+    transform: translate3d(0, -2.5px, 0) rotate(0.9deg);
   }
 }
 
-.animate-gold-pulse {
-  animation: gentleGoldPulse 2.8s ease-in-out infinite;
+@keyframes mpDrumBeat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate3d(0, -3.5px, 0) rotate(-1.6deg);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) rotate(1.2deg);
+  }
+  80% {
+    transform: translate3d(0, -2px, 0) rotate(-0.6deg);
+  }
+}
+
+@keyframes mpDanceSpring {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+  25% {
+    transform: translate3d(0, -6px, 0) scaleY(1.03);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scaleY(0.97);
+  }
+  75% {
+    transform: translate3d(0, -4px, 0) scaleY(1.02);
+  }
+}
+
+@keyframes mpSwaySlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0) rotate(1.8deg);
+  }
+}
+
+@keyframes mpPalanquinGlide {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-0.6deg);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0) rotate(0.6deg);
+  }
+}
+
+.mp-step-tusker {
+  transform-origin: center bottom;
+  animation: mpTuskerWalk 1.9s ease-in-out infinite;
+}
+.mp-step-drum {
+  transform-origin: center bottom;
+  animation: mpDrumBeat 1.1s ease-in-out infinite;
+}
+.mp-step-drum-alt {
+  transform-origin: center bottom;
+  animation: mpDrumBeat 1.1s ease-in-out 0.35s infinite;
+}
+.mp-step-dance {
+  transform-origin: center bottom;
+  animation: mpDanceSpring 1.45s ease-in-out infinite;
+}
+.mp-step-sway {
+  transform-origin: center bottom;
+  animation: mpSwaySlow 2.4s ease-in-out infinite;
+}
+.mp-step-a {
+  transform-origin: center bottom;
+  animation: mpTuskerWalk 1.5s ease-in-out 0.2s infinite;
+}
+.mp-step-palanquin {
+  transform-origin: center bottom;
+  animation: mpPalanquinGlide 2.2s ease-in-out infinite;
+}
+
+@keyframes mpEqPulse {
+  0%, 100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.mp-eq-bar {
+  transform-origin: bottom;
+  animation: mpEqPulse 0.9s ease-in-out infinite;
+}
+.mp-eq-bar-2 {
+  animation-delay: 0.25s;
+}
+.mp-eq-bar-3 {
+  animation-delay: 0.5s;
+}
+
+@keyframes mpSlowGlow {
+  0%, 100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
+
+.mp-slow-spin-subtle {
+  animation: mpSlowGlow 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-parade-track,
+  .mp-step-tusker,
+  .mp-step-drum,
+  .mp-step-drum-alt,
+  .mp-step-dance,
+  .mp-step-sway,
+  .mp-step-a,
+  .mp-step-palanquin,
+  .mp-eq-bar,
+  .mp-slow-spin-subtle {
+    animation: none !important;
+  }
 }

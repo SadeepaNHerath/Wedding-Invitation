@@ -121,6 +121,35 @@ class AmbientWeddingAudio {
     return true;
   }
 
+  /** A quiet paper rustle marks a new scene after sound has been enabled. */
+  public transition(): void {
+    const ctx = this.ctx;
+    const master = this.masterGain;
+    if (!this.isPlaying || !ctx || !master) return;
+    const duration = 0.48;
+    const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * duration), ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const source = ctx.createBufferSource();
+    const filter = ctx.createBiquadFilter();
+    const gain = ctx.createGain();
+    const now = ctx.currentTime;
+    source.buffer = buffer;
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(1100, now);
+    filter.frequency.exponentialRampToValueAtTime(2100, now + duration);
+    filter.Q.value = 0.7;
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.035, now + 0.12);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(master);
+    source.onended = () => { source.disconnect(); filter.disconnect(); gain.disconnect(); };
+    source.start(now);
+    source.stop(now + duration);
+  }
+
   public stop(): void {
     this.isPlaying = false;
     if (this.timerId !== null) {
