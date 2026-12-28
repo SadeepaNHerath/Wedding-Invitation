@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Kavindi & Dineth — Wedding Invitation · Yapahuwa, Maho";
+export const alt = "Thenuki & Nipuna — Wedding Invitation · Dambokka, Kurunegala";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -14,7 +14,7 @@ export default function OpenGraphImage() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#DDD5C7",
+          backgroundColor: "#CFC0A0",
           padding: "42px",
         }}
       >
@@ -26,11 +26,11 @@ export default function OpenGraphImage() {
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            backgroundColor: "#F6F2E8",
-            border: "4px solid #B48A3C",
+            backgroundColor: "#EAE0C6",
+            border: "4px solid #A68232",
             borderRadius: "18px",
             padding: "48px",
-            color: "#242220",
+            color: "#2F2417",
           }}
         >
           <div
@@ -38,44 +38,44 @@ export default function OpenGraphImage() {
               fontSize: 22,
               letterSpacing: "0.28em",
               textTransform: "uppercase",
-              color: "#856120",
+              color: "#7D5E1E",
               marginBottom: 18,
             }}
           >
-            WEDDING INVITATION · YAPAHUWA, MAHO
+            WEDDING INVITATION · DAMBOKKA, KURUNEGALA
           </div>
           <div
             style={{
               fontSize: 82,
               fontWeight: 700,
               letterSpacing: "0.04em",
-              color: "#242220",
+              color: "#7D5E1E",
             }}
           >
-            Kavindi &amp; Dineth
+            Thenuki &amp; Nipuna
           </div>
           <div
             style={{
               marginTop: 22,
               fontSize: 30,
-              color: "#4E4943",
+              color: "#3F3220",
             }}
           >
-            Saturday, 14 August 2027 · Poruwa at 9:42 AM
+            Monday, 11 January 2027 · Poruwa at 9:25 AM
           </div>
           <div
             style={{
               marginTop: 26,
               padding: "10px 30px",
               borderRadius: 999,
-              border: "2px solid #B48A3C",
-              color: "#856120",
+              border: "2px solid #A68232",
+              color: "#7D5E1E",
               fontSize: 24,
               fontWeight: 600,
               letterSpacing: "0.14em",
             }}
           >
-            HOTEL YAPAHUWA PARADISE · TAP TO OPEN
+            ASLIYA GOLDEN CASSANDRA · TAP TO OPEN
           </div>
         </div>
       </div>
