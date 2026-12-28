@@ -181,10 +181,10 @@ export function IvoryNilameExperience() {
             animate={cardEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
             transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Top-center filigree wreath & ACTUAL couple portrait */}
+            {/* Top-center filigree wreath & Kandyan couple medallion */}
             <CoupleWreath
-              src="/images/nilame/actual-couple.webp"
-              alt="Thenuki and Nipuna"
+              src="/images/kandyan-couple-medallion.webp"
+              alt="Kandyan Nilame and Osariya couple portrait"
             />
 
             {/* Two-column parents & couple names (exact layout of physical card) */}
