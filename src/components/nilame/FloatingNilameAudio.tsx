@@ -11,39 +11,61 @@ export interface NilameAudioHandle {
 
 interface FloatingNilameAudioProps {
   audioUrl: string;
+  youtubeAudioId?: string;
   locale: NilameLocale;
   onToggleLocale: () => void;
   showControls: boolean;
 }
 
 /**
- * Corner audio & EN/Sinhala toggle styled in Ivory Nilame pearl & antique gold.
- * Plays the exact Kandyan Perahera drums track from ivory-nilame on first tap.
+ * Corner audio & EN/Sinhala toggle styled in antique gold parchment.
+ * Supports direct MP3 `audioUrl` or the same YouTube soundtrack used in
+ * the `perahera` branch ("Kula Gedarin Dumbara Kanduwetiye").
  */
 export const FloatingNilameAudio = React.forwardRef<
   NilameAudioHandle,
   FloatingNilameAudioProps
 >(function FloatingNilameAudio(
-  { audioUrl, locale, onToggleLocale, showControls },
+  { audioUrl, youtubeAudioId, locale, onToggleLocale, showControls },
   ref
 ) {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const ytFrameRef = useRef<HTMLIFrameElement | null>(null);
+
+  const sendYtCommand = (func: string, args: unknown[] = []) => {
+    const win = ytFrameRef.current?.contentWindow;
+    if (!win) return;
+    win.postMessage(
+      JSON.stringify({ event: "command", func, args }),
+      "https://www.youtube-nocookie.com"
+    );
+  };
 
   const start = () => {
-    const el = audioRef.current;
-    if (!el) return;
-    el.volume = 0.72;
-    el.play()
-      .then(() => setIsPlaying(true))
-      .catch(() => setIsPlaying(false));
+    if (audioUrl && audioRef.current) {
+      audioRef.current.volume = 0.72;
+      audioRef.current
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
+      return;
+    }
+    if (youtubeAudioId && ytFrameRef.current) {
+      sendYtCommand("unMute");
+      sendYtCommand("setVolume", [80]);
+      sendYtCommand("playVideo");
+      setIsPlaying(true);
+    }
   };
 
   const toggle = () => {
-    const el = audioRef.current;
-    if (!el) return;
     if (isPlaying) {
-      el.pause();
+      if (audioUrl && audioRef.current) {
+        audioRef.current.pause();
+      } else if (youtubeAudioId && ytFrameRef.current) {
+        sendYtCommand("pauseVideo");
+      }
       setIsPlaying(false);
     } else {
       start();
@@ -52,9 +74,28 @@ export const FloatingNilameAudio = React.forwardRef<
 
   useImperativeHandle(ref, () => ({ start, toggle }));
 
+  const ytSrc = youtubeAudioId
+    ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
+        youtubeAudioId
+      )}?enablejsapi=1&playsinline=1&loop=1&playlist=${encodeURIComponent(
+        youtubeAudioId
+      )}&controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1`
+    : "";
+
   return (
     <>
-      <audio ref={audioRef} src={audioUrl} loop preload="auto" playsInline />
+      {audioUrl ? (
+        <audio ref={audioRef} src={audioUrl} loop preload="auto" playsInline />
+      ) : youtubeAudioId ? (
+        <iframe
+          ref={ytFrameRef}
+          src={ytSrc}
+          title="Wedding background music"
+          allow="autoplay; encrypted-media"
+          className="pointer-events-none fixed -left-[9999px] top-0 h-[10px] w-[10px] opacity-0"
+          aria-hidden="true"
+        />
+      ) : null}
 
       <div
         className={`fixed bottom-4 right-4 z-50 flex items-center gap-2 transition-all duration-500 ${
@@ -67,7 +108,7 @@ export const FloatingNilameAudio = React.forwardRef<
           type="button"
           onClick={onToggleLocale}
           aria-label={locale === "en" ? "Switch to Sinhala" : "Switch to English"}
-          className="flex h-10 items-center justify-center rounded-full border border-[#C8A85C] bg-[#FAF4E4]/95 px-3.5 text-[11px] font-medium tracking-[0.14em] text-[#7D5E1E] shadow-[0_6px_18px_rgba(92,70,28,0.18)] backdrop-blur-sm transition hover:bg-[#F1E6CA] active:scale-95"
+          className="flex h-10 items-center justify-center rounded-full border border-[#B59247] bg-[#EFE4C8]/95 px-3.5 text-[11px] font-medium tracking-[0.14em] text-[#5E4514] shadow-[0_6px_18px_rgba(70,52,20,0.22)] backdrop-blur-sm transition hover:bg-[#E5D6B2] active:scale-95"
         >
           {locale === "en" ? "සිංහල" : "EN"}
         </button>
@@ -76,7 +117,7 @@ export const FloatingNilameAudio = React.forwardRef<
           type="button"
           onClick={toggle}
           aria-label={isPlaying ? "Mute music" : "Play music"}
-          className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[#D4B46A] bg-gradient-to-br from-[#C49A3E] to-[#987224] text-white shadow-[0_8px_22px_rgba(116,84,22,0.34)] transition hover:brightness-105 active:scale-95"
+          className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[#CCA85A] bg-gradient-to-br from-[#BA8F33] to-[#8F691E] text-white shadow-[0_8px_22px_rgba(88,62,16,0.36)] transition hover:brightness-105 active:scale-95"
         >
           {isPlaying ? (
             <div className="flex h-4 items-end gap-[2.5px]" aria-hidden="true">

@@ -14,110 +14,112 @@ export interface NilameEventItem {
 }
 
 export const NILAME_WEDDING = {
-  monogram: "K & D",
+  monogram: "T & N",
   defaultGuest: {
-    en: "Mr & Mrs Silva",
-    si: "සිල්වා මහතා සහ මහත්මිය",
+    en: "Dear Family & Friends",
+    si: "ආදරණීය ඔබ සැමට",
   } satisfies LocalizedText,
 
-  /** Same soundtrack as ivory-nilame, trimmed past the 10.5s Hak Gediya conch intro */
-  audioUrl: "/audio/nilame-drums.mp3",
+  /** Same soundtrack used in the perahera branch ("Kula Gedarin Dumbara Kanduwetiye" — Bandula Wijeweera) */
+  audioUrl: "",
+  youtubeAudioId: "06aEsz1aYo0",
 
   bride: {
-    firstName: { en: "Kavindi", si: "කවිඳි" },
-    fullName: { en: "Kavindi Bandara", si: "කවිඳි බණ්ඩාර" },
+    firstName: { en: "Thenuki", si: "තේනූකී" },
+    fullName: { en: "Thenuki Weerasekara", si: "තේනූකී වීරසේකර" },
     parentsTop: {
-      en: "Mr. Sarath Bandara &",
-      si: "සරත් බණ්ඩාර මහතා සහ",
+      en: "Mr. Chinthaka Weerasekara &",
+      si: "චින්තක වීරසේකර මහතා සහ",
     },
     parentsBottom: {
-      en: "Mrs. Malkanthi Bandara",
-      si: "මල්කාන්ති බණ්ඩාර මහත්මියගේ",
+      en: "Mrs. Tharanga Kumarihamy",
+      si: "තරංගා කුමාරිහාමි මැතිණියගේ",
     },
     relation: {
       en: "Beloved daughter of",
       si: "ආදරණීය දියණිය",
     },
-    phoneDisplay: "071-0001122",
-    phoneHref: "tel:+94710001122",
+    phoneDisplay: "071-7088196",
+    phoneHref: "tel:+94717088196",
   },
   groom: {
-    firstName: { en: "Dineth", si: "දිනෙත්" },
-    fullName: { en: "Dineth Wijesinghe", si: "දිනෙත් විජේසිංහ" },
+    firstName: { en: "Nipuna", si: "නිපුන" },
+    fullName: { en: "Nipuna Rajarathna", si: "නිපුන රාජරත්න" },
     parentsTop: {
-      en: "Mr. Gamini Wijesinghe &",
-      si: "ගාමිණී විජේසිංහ මහතා සහ",
+      en: "Mr. Ananda Rajarathna &",
+      si: "ආනන්ද රාජරත්න මහතා සහ",
     },
     parentsBottom: {
-      en: "Mrs. Shanthi Wijesinghe",
-      si: "ශාන්ති විජේසිංහ මහත්මියගේ",
+      en: "Mrs. Vijitha Swarnamali",
+      si: "විජිතා ස්වර්ණමාලි මැතිණියගේ",
     },
     relation: {
       en: "Beloved son of",
-      si: "ආදරණීය පුතණුවන්",
+      si: "ආදරණීය පුත්",
     },
-    phoneDisplay: "077-0003344",
-    phoneHref: "tel:+94770003344",
+    phoneDisplay: "071-6088196",
+    phoneHref: "tel:+94716088196",
   },
 
-  whatsappNumber: "94770003344",
+  whatsappNumber: "94717088196",
 
-  targetIso: "2027-08-14T09:42:00+05:30",
+  targetIso: "2027-01-11T09:25:00+05:30",
   dateHeadline: {
-    en: "Saturday, 14 August 2027",
-    si: "වර්ෂ 2027 ක් වූ අගෝස්තු මස 14 වන දින",
+    en: "Monday, 11 January 2027",
+    si: "වර්ෂ 2027 ක් වූ ජනවාරි මස 11 වන දින",
   } satisfies LocalizedText,
   dateShort: {
-    en: "14 August 2027",
-    si: "2027 . 08 . 14",
+    en: "11 January 2027",
+    si: "2027 . 01 . 11",
   } satisfies LocalizedText,
-  dateDots: "14 . 08 . 2027",
+  dateDots: "11 . 01 . 2027",
   nekathTime: {
-    en: "9:42 AM",
-    si: "පෙ.ව. 9.42",
+    en: "9:25 AM",
+    si: "පෙ.ව. 09.25",
   } satisfies LocalizedText,
   nekathNote: {
-    en: "(Poruwa Ceremony at 9:42 AM)",
-    si: "(පෝරුවේ චාරිත්‍ර පෙ.ව. 09.42 ට)",
+    en: "(Poruwa Ceremony at 9:25 AM)",
+    si: "(පෝරුවේ චාරිත්‍ර පෙ.ව 09.25 ට)",
   } satisfies LocalizedText,
   rsvpDeadline: {
-    en: "Kindly reply by 15 July 2027",
-    si: "2027 ජූලි 15 දිනට පෙර දන්වන්න",
+    en: "Kindly reply by 25 December 2026",
+    si: "2026 දෙසැම්බර් 25 දිනට පෙර දන්වන්න",
   } satisfies LocalizedText,
 
   venue: {
     name: {
-      en: "Hotel Yapahuwa Paradise",
-      si: "හෝටල් යාපහුව පැරඩයිස්",
+      en: "Asliya Golden Cassandra Hotel",
+      si: "“අසලිය ගෝල්ඩන් කැසෙන්ඩ්‍රා” හෝටලයේ දී",
     },
     area: {
-      en: "Yapahuwa, Maho",
-      si: "යාපහුව, මහව",
+      en: "Dambokka, Kurunegala",
+      si: "දම්බොක්ක, කුරුණෑගල",
     },
     address: {
-      en: "Kingdom Road, Yapahuwa, Maho 60600, Sri Lanka",
-      si: "රාජධානි පාර, යාපහුව, මහව 60600, ශ්‍රී ලංකාව",
+      en: "Katupitiya Road, Dambokka, Kurunegala, Sri Lanka",
+      si: "කටුපිටිය පාර, දම්බොක්ක, කුරුණෑගල, ශ්‍රී ලංකාව",
     },
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=7.82876,80.31100",
-    coords: { lat: 7.82876, lng: 80.311 },
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Asliya+Golden+Cassandra+Dambokka+Kurunegala+Sri+Lanka",
+    embedQuery: "Asliya Golden Cassandra, Dambokka, Kurunegala, Sri Lanka",
   },
 
   events: [
     {
       id: "poruwa",
-      time: { en: "9:42 AM", si: "පෙ.ව. 9:42" },
+      time: { en: "9:25 AM", si: "පෙ.ව. 09.25" },
       title: { en: "Poruwa Ceremony", si: "පෝරුවේ චාරිත්‍ර" },
-      location: { en: "The Lotus Courtyard", si: "පියුම් මණ්ඩපය" },
+      location: { en: "Asliya Golden Cassandra", si: "අසලිය ගෝල්ඩන් කැසෙන්ඩ්‍රා" },
       note: {
-        en: "Facing East · with Magul Bera drums & Jayamangala Gatha",
-        si: "නැගෙනහිර දිශාව බලා · මඟුල් බෙර හා ජයමංගල ගාථා මැද",
+        en: "Auspicious Nekath · with Magul Bera drums & Jayamangala Gatha",
+        si: "සුබ නැකත · මඟුල් බෙර හා ජයමංගල ගාථා මැද",
       },
     },
     {
       id: "registration",
-      time: { en: "10:45 AM", si: "පෙ.ව. 10:45" },
+      time: { en: "10:30 AM", si: "පෙ.ව. 10.30" },
       title: { en: "Oil Lamp & Registration", si: "පහන දැල්වීම සහ ලියාපදිංචිය" },
-      location: { en: "The Ivory Veranda", si: "ඇත්දළ ආලින්දය" },
+      location: { en: "Dambokka, Kurunegala", si: "දම්බොක්ක, කුරුණෑගල" },
       note: {
         en: "Blessings with both families and cherished elders",
         si: "දෙපාර්ශ්වයේ වැඩිහිටියන්ගේ ආශිර්වාදය මැද",
@@ -125,12 +127,12 @@ export const NILAME_WEDDING = {
     },
     {
       id: "reception",
-      time: { en: "12:30 PM", si: "ප.ව. 12:30" },
-      title: { en: "Wedding Luncheon", si: "දිවා ප්‍රිය සම්භාෂණය" },
-      location: { en: "Yapahuwa Grand Hall", si: "යාපහුව ප්‍රධාන ශාලාව" },
+      time: { en: "12:15 PM", si: "ප.ව. 12.15" },
+      title: { en: "Daytime Wedding Reception", si: "දිවා ප්‍රිය සම්භාෂණය" },
+      location: { en: "Asliya Golden Cassandra Ballroom", si: "අසලිය ගෝල්ඩන් කැසෙන්ඩ්‍රා ශාලාව" },
       note: {
-        en: "Traditional feast, cake cutting & Kandyan dance troupe",
-        si: "සාම්ප්‍රදායික දිවා භෝජනය සහ උඩරට නර්තන අංග",
+        en: "Traditional luncheon, cake cutting & celebration",
+        si: "සාම්ප්‍රදායික දිවා භෝජනය සහ උත්සවය",
       },
     },
   ] satisfies NilameEventItem[],
@@ -140,16 +142,16 @@ export const NILAME_WEDDING = {
       year: "2020",
       title: { en: "First Met", si: "පළමු හමුව" },
       caption: {
-        en: "A quiet afternoon in Peradeniya where a brief greeting grew into hours of laughter.",
-        si: "පේරාදෙණියේ සැන්දෑවක කෙටි හමුවක් දිගු ආදර කතාවකට මුලපිරුවා.",
+        en: "A quiet beginning that slowly blossomed into years of laughter and care.",
+        si: "නිහඬව ඇරඹුණු හමුවක් ආදරය හා සෙනෙහස පිරි සුන්දර ගමනකට මුලපිරුවා.",
       },
     },
     {
       year: "2023",
       title: { en: "Promises Shared", si: "ආදරයේ පොරොන්දුව" },
       caption: {
-        en: "Seasons of quiet evenings, Ceylon tea, and journeys home together.",
-        si: "නිහඬ සැන්දෑවන් සහ සුන්දර ගමන් මැද වැඩුණු අපේ බැඳීම.",
+        en: "Seasons of quiet evenings, shared dreams, and walking side by side.",
+        si: "එකිනෙකාගේ සිහින බෙදාගනිමින් අත්වැල් බැඳගත් සුන්දර කාලය.",
       },
     },
     {
@@ -167,11 +169,15 @@ export const NILAME_WEDDING = {
     tapSeal: { en: "Tap the seal to open", si: "විවෘත කිරීමට මුද්‍රාව ස්පර්ශ කරන්න" },
     with: { en: "with", si: "සමඟ" },
     cardInvite: {
-      en: "In celebration of sacred Kandyan tradition, warmly invite you to the Wedding Ceremony & Daytime Reception of",
-      si: "හෙළ කුල සිරිතට අතිනත ගන්නා ප්‍රීතිය නිමිත්තෙන් පැවැත්වෙන දිවා ප්‍රිය සම්භාෂණය සඳහා",
+      en: "In celebration of cherished Sinhala traditions, warmly invite you to the daytime wedding reception at",
+      si: "හෙළ කුල සිරිතට අතිනත ගන්නා ප්‍රීතිය නිමිත්තෙන්",
+    },
+    cardReceptionLine: {
+      en: "for the daytime wedding reception of",
+      si: "පැවැත්වෙන දිවා ප්‍රිය සම්භාෂණය සඳහා",
     },
     warmInviteEnd: {
-      en: "With love and blessings, we joyfully await your presence.",
+      en: "With love and blessings, we warmly invite you!",
       si: "වෙත කෙරෙන සෙනෙහසේ ඇරයුමයි..!!",
     },
     scratchPrompt: {
@@ -213,8 +219,8 @@ export const NILAME_WEDDING = {
       en: "Two hearts, blessed by tradition and family, stepping into one lifelong journey.",
       si: "හෙළ සිරිතට අතිනත ගෙන දෙමාපිය ආශිර්වාදය මැද සදහටම එකට.",
     },
-    callBride: { en: "Call Bride", si: "මනාලිය" },
-    callGroom: { en: "Call Groom", si: "මනාලයා" },
+    callBride: { en: "Call Family", si: "දුරකථන 1" },
+    callGroom: { en: "Call Family", si: "දුරකථන 2" },
     replay: { en: "Replay Envelope", si: "නැවත විවෘත කරන්න" },
     replySentHint: {
       en: "WhatsApp opened with your reply pre-filled. Thank you!",
@@ -225,11 +231,12 @@ export const NILAME_WEDDING = {
 
 export function getNilameCalendarUrl(): string {
   const title = encodeURIComponent(
-    `${NILAME_WEDDING.bride.firstName.en} & ${NILAME_WEDDING.groom.firstName.en} — Kandyan Wedding & Poruwa Ceremony`
+    `${NILAME_WEDDING.bride.firstName.en} & ${NILAME_WEDDING.groom.firstName.en} — Wedding & Poruwa Ceremony`
   );
-  const dates = "20270814T031500Z/20270814T100000Z";
+  // 2027-01-11 09:00 AM to 03:30 PM IST (UTC+5:30) => 03:30Z to 10:00Z
+  const dates = "20270111T033000Z/20270111T100000Z";
   const details = encodeURIComponent(
-    `Poruwa Ceremony at ${NILAME_WEDDING.nekathTime.en} followed by Wedding Luncheon at ${NILAME_WEDDING.venue.name.en}, Maho.\n\nMaps: ${NILAME_WEDDING.venue.mapsUrl}`
+    `Poruwa Ceremony at ${NILAME_WEDDING.nekathTime.en} followed by Daytime Reception at ${NILAME_WEDDING.venue.name.en}, ${NILAME_WEDDING.venue.area.en}.\n\nMaps: ${NILAME_WEDDING.venue.mapsUrl}`
   );
   const location = encodeURIComponent(
     `${NILAME_WEDDING.venue.name.en}, ${NILAME_WEDDING.venue.address.en}`

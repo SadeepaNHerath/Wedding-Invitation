@@ -159,7 +159,7 @@ export function PoruwaFinale({ locale, onReplay }: PoruwaFinaleProps) {
           {/* Seamless Ring Exchange (mudda danawa) at the Heart of the Poruwa */}
           <motion.img
             src="/images/nilame/couple-ring.webp"
-            alt="Kavindi and Dineth exchanging rings atop the Kandyan Poruwa"
+            alt={`${NILAME_WEDDING.bride.firstName.en} and ${NILAME_WEDDING.groom.firstName.en} exchanging rings atop the Kandyan Poruwa`}
             style={{ opacity: hugOpacity, scale: hugScale }}
             className="pointer-events-none absolute bottom-[70px] left-1/2 z-30 h-[206px] w-auto -translate-x-1/2 origin-bottom object-contain drop-shadow-[0_12px_22px_rgba(70,58,36,0.24)]"
             draggable={false}
@@ -190,9 +190,9 @@ export function PoruwaFinale({ locale, onReplay }: PoruwaFinaleProps) {
             {ui.poruwaFinaleSub[locale]}
           </p>
 
-          <p className="mt-2.5 font-mont text-[10px] tracking-[0.28em] text-[#9E782C] uppercase">
-            {NILAME_WEDDING.dateDots} · {NILAME_WEDDING.bride.firstName.en} &{" "}
-            {NILAME_WEDDING.groom.firstName.en}
+          <p className="mt-2.5 font-mont text-[10px] tracking-[0.28em] text-[#7D5E1E] uppercase">
+            {NILAME_WEDDING.dateDots} · {NILAME_WEDDING.bride.firstName[locale]} &{" "}
+            {NILAME_WEDDING.groom.firstName[locale]}
           </p>
 
           <div className="mt-4 grid grid-cols-2 gap-2.5">

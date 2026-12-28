@@ -18,8 +18,8 @@
 html,
 body {
   min-height: 100%;
-  background-color: #e9dec4;
-  color: #352a1d;
+  background-color: #cfc0a0;
+  color: #2f2417;
   font-family: var(--font-cormorant);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -46,16 +46,17 @@ body {
   text-transform: none !important;
 }
 
-/* Real pressed 600gsm handmade cotton paper texture + delicate embossed gold lotus motifs */
+/* Real pressed handmade cotton paper texture + slightly deeper antique-champagne gold tone */
 .nl-linen-card {
-  background-color: #f6efe0;
+  background-color: #e4d6b6;
   background-image:
-    radial-gradient(ellipse 90% 55% at 50% 10%, rgba(255, 252, 240, 0.42), transparent 68%),
-    radial-gradient(ellipse 95% 60% at 50% 95%, rgba(206, 181, 124, 0.22), transparent 72%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none'%3E%3Cg opacity='0.12' stroke='%23A68232' stroke-width='0.9'%3E%3Cpath d='M90 52C98 66 100 80 90 92C80 80 82 66 90 52Z'/%3E%3Cpath d='M90 92C76 80 65 72 56 76C63 88 74 96 90 92Z'/%3E%3Cpath d='M90 92C104 80 115 72 124 76C117 88 106 96 90 92Z'/%3E%3Cpath d='M90 92C72 92 58 98 52 108C66 112 80 106 90 92Z'/%3E%3Cpath d='M90 92C108 92 122 98 128 108C114 112 100 106 90 92Z'/%3E%3Cpath d='M70 114H110' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(212, 192, 148, 0.28) 0%, rgba(190, 166, 118, 0.34) 100%),
+    radial-gradient(ellipse 90% 55% at 50% 10%, rgba(255, 248, 228, 0.22), transparent 68%),
+    radial-gradient(ellipse 95% 60% at 50% 95%, rgba(138, 108, 52, 0.22), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none'%3E%3Cg opacity='0.14' stroke='%238C6820' stroke-width='0.9'%3E%3Cpath d='M90 52C98 66 100 80 90 92C80 80 82 66 90 52Z'/%3E%3Cpath d='M90 92C76 80 65 72 56 76C63 88 74 96 90 92Z'/%3E%3Cpath d='M90 92C104 80 115 72 124 76C117 88 106 96 90 92Z'/%3E%3Cpath d='M90 92C72 92 58 98 52 108C66 112 80 106 90 92Z'/%3E%3Cpath d='M90 92C108 92 122 98 128 108C114 112 100 106 90 92Z'/%3E%3Cpath d='M70 114H110' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E"),
     url("/images/nilame/cotton-paper.webp");
-  background-size: 100% 100%, 100% 100%, 180px 180px, 380px 380px;
-  background-repeat: no-repeat, no-repeat, repeat, repeat;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 180px 180px, 380px 380px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
 }
 
 /* Slow circular rotation for the two corner Kandyan gold Mandalas */

@@ -55,7 +55,7 @@ export function IvoryNilameExperience() {
   const audioRef = useRef<NilameAudioHandle | null>(null);
 
   const initialLocale: NilameLocale =
-    searchParams.get("lang") === "si" ? "si" : "en";
+    searchParams.get("lang") === "en" ? "en" : "si";
   const [locale, setLocale] = useState<NilameLocale>(initialLocale);
   const [gateVisible, setGateVisible] = useState(true);
   const [cardEntered, setCardEntered] = useState(false);
@@ -133,7 +133,7 @@ export function IvoryNilameExperience() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#E6DAC0] flex justify-center">
+    <div className="min-h-screen w-full bg-[#CFC0A0] flex justify-center">
       {/* Subtle drifting ivory & gold jasmine petals */}
       <FallingPetals />
 
@@ -150,9 +150,9 @@ export function IvoryNilameExperience() {
         ) : null}
       </AnimatePresence>
 
-      {/* Centered Portrait Gold-Lotus Parchment Stage (matches image 3 vibe!) */}
+      {/* Centered Portrait Warm Antique-Gold Lotus Parchment Stage */}
       <main
-        className={`relative flex min-h-screen w-full max-w-[460px] flex-col bg-[#F5EEDB] text-[#352A1D] shadow-[0_0_80px_rgba(92,70,28,0.22)] ${
+        className={`relative flex min-h-screen w-full max-w-[460px] flex-col bg-[#E8DCC0] text-[#2F2417] shadow-[0_0_90px_rgba(62,46,16,0.34)] ${
           isSi ? "nl-lang-si" : ""
         }`}
       >
@@ -181,10 +181,10 @@ export function IvoryNilameExperience() {
             animate={cardEntered ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
             transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Top-center filigree wreath & Kandyan couple medallion */}
+            {/* Top-center filigree wreath & ACTUAL couple portrait */}
             <CoupleWreath
-              src="/images/kandyan-couple-medallion.webp"
-              alt="Kandyan Nilame and Osariya couple portrait"
+              src="/images/nilame/actual-couple.webp"
+              alt="Thenuki and Nipuna"
             />
 
             {/* Two-column parents & couple names (exact layout of physical card) */}
@@ -276,21 +276,29 @@ export function IvoryNilameExperience() {
             >
               {NILAME_WEDDING.dateHeadline[locale]}
             </p>
+            {/* Venue */}
             <p
-              className={`mt-1 text-[#6D5E4C] ${
-                isSi ? "font-si-body text-[12.5px]" : "font-mont text-[10px] tracking-[0.18em] uppercase"
+              className={`mt-1 text-[#5E4A2C] ${
+                isSi ? "font-si-body text-[13px]" : "font-mont text-[10px] tracking-[0.18em] uppercase"
               }`}
             >
               {NILAME_WEDDING.venue.area[locale]}
             </p>
             <p
-              className={`mt-0.5 text-[#3C332B] ${
+              className={`mt-0.5 text-[#2F2417] ${
                 isSi
-                  ? "font-si-display text-[16px] font-semibold"
+                  ? "font-si-display text-[17px] font-semibold"
                   : "font-cormorant text-[18px] font-medium"
               }`}
             >
-              “{NILAME_WEDDING.venue.name[locale]}”
+              {NILAME_WEDDING.venue.name[locale]}
+            </p>
+            <p
+              className={`mt-1 text-[#4A3B28] ${
+                isSi ? "font-si-body text-[13px]" : "font-cormorant text-[14.5px] italic"
+              }`}
+            >
+              {ui.cardReceptionLine[locale]}
             </p>
 
             {/* Personalized Guest Name on Dotted Signature Line (exact physical card detail!) */}
@@ -353,7 +361,7 @@ export function IvoryNilameExperience() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="relative px-6 py-14 text-center bg-[#F6F0E4] border-y border-[#E2D6C0]"
+          className="relative px-6 py-14 text-center bg-[#DFD1B0] border-y border-[#C7B07B]"
         >
           <ScratchHeart locale={locale} />
 
@@ -462,7 +470,7 @@ export function IvoryNilameExperience() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="px-6 py-14 text-center bg-[#F6F0E4] border-y border-[#E2D6C0]"
+          className="px-6 py-14 text-center bg-[#DFD1B0] border-y border-[#C7B07B]"
         >
           <p
             className={`text-[#8A765C] ${
@@ -563,11 +571,11 @@ export function IvoryNilameExperience() {
             {NILAME_WEDDING.venue.address[locale]}
           </p>
 
-          <div className="relative mt-5 overflow-hidden rounded-[4px] border border-[#CBB896] bg-[#EDE5D5] p-1">
+          <div className="relative mt-5 overflow-hidden rounded-[4px] border border-[#BDA36E] bg-[#DDD0B2] p-1">
             <iframe
               title={NILAME_WEDDING.venue.name.en}
-              src={`https://maps.google.com/maps?q=${NILAME_WEDDING.venue.coords.lat},${NILAME_WEDDING.venue.coords.lng}&z=14&output=embed`}
-              className="h-44 w-full border-0 grayscale-[.35] sepia-[.15]"
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(NILAME_WEDDING.venue.embedQuery)}&z=14&output=embed`}
+              className="h-44 w-full border-0 grayscale-[.28] sepia-[.18]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
@@ -595,7 +603,7 @@ export function IvoryNilameExperience() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="px-6 py-14 text-center bg-[#F6F0E4] border-y border-[#E2D6C0]"
+          className="px-6 py-14 text-center bg-[#DFD1B0] border-y border-[#C7B07B]"
         >
           <p
             className={`text-[#8A765C] ${
@@ -773,10 +781,11 @@ export function IvoryNilameExperience() {
         </nav>
       ) : null}
 
-      {/* Corner Audio (exact ivory-nilame drums track) + EN/Sinhala Toggle */}
+      {/* Corner Audio (same Kula Gedarin track as perahera) + EN/Sinhala Toggle */}
       <FloatingNilameAudio
         ref={audioRef}
         audioUrl={NILAME_WEDDING.audioUrl}
+        youtubeAudioId={NILAME_WEDDING.youtubeAudioId}
         locale={locale}
         onToggleLocale={() => setLocale((l) => (l === "en" ? "si" : "en"))}
         showControls={!gateVisible}

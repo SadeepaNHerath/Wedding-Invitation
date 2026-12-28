@@ -95,21 +95,21 @@ export function ScratchHeart({ locale }: { locale: NilameLocale }) {
         }}
       >
         {/* Underneath: revealed date (zero sparkle star icon!) */}
-        <div className="flex h-full w-full flex-col items-center justify-center bg-[#FAF3E2] px-4 pb-6 pt-3 text-center">
-          <span className="mb-1.5 h-px w-10 bg-[#B68E3B]/65" aria-hidden="true" />
+        <div className="flex h-full w-full flex-col items-center justify-center bg-[#EFE4C8] px-4 pb-6 pt-3 text-center">
+          <span className="mb-1.5 h-px w-10 bg-[#A68232]/65" aria-hidden="true" />
           <span
-            className={`text-[#9E782C] ${
+            className={`text-[#8F6A1D] ${
               isSi ? "font-si-body text-[11px]" : "font-mont text-[9px] tracking-[0.22em] uppercase"
             }`}
           >
-            {isSi ? "සෙනසුරාදා" : "Saturday"}
+            {isSi ? "සඳුදා" : "Monday"}
           </span>
-          <span className="mt-1 font-cormorant text-[23px] font-semibold leading-tight text-[#352A1D]">
-            {isSi ? "14 අගෝස්තු" : "14 August"}
+          <span className="mt-1 font-cormorant text-[23px] font-semibold leading-tight text-[#2E2417]">
+            {isSi ? "11 ජනවාරි" : "11 January"}
           </span>
-          <span className="font-cormorant text-[18px] text-[#7D6128]">2027</span>
+          <span className="font-cormorant text-[18px] text-[#6E531E]">2027</span>
           <span
-            className={`mt-1.5 text-[#8F6A1D] ${
+            className={`mt-1.5 text-[#7A5714] ${
               isSi ? "font-si-display text-[13px] font-semibold" : "font-mont text-[10px] tracking-[0.18em] uppercase"
             }`}
           >

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#F6F0E4",
+  themeColor: "#DFD1B0",
   width: "device-width",
   initialScale: 1,
 };
@@ -15,13 +15,13 @@ const siteBaseUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteBaseUrl),
-  title: "Kavindi & Dineth — Ivory Nilame Kandyan Wedding Invitation",
+  title: "තේනූකී & නිපුන (Thenuki & Nipuna) — Wedding Invitation",
   description:
-    "Tap the pearl seal to open our Kandyan wedding invitation · Saturday, 14 August 2027 · Poruwa at 9:42 AM · Hotel Yapahuwa Paradise, Maho.",
+    "වර්ෂ 2027 ක් වූ ජනවාරි මස 11 වන දින · පෝරුවේ චාරිත්‍ර පෙ.ව. 09.25 · අසලිය ගෝල්ඩන් කැසෙන්ඩ්‍රා හෝටලය, දම්බොක්ක, කුරුණෑගල.",
   openGraph: {
-    title: "Kavindi & Dineth — Kandyan Wedding Invitation",
+    title: "තේනූකී & නිපුන — Wedding Invitation",
     description:
-      "Saturday, 14 August 2027 · Poruwa Ceremony at 9:42 AM · Hotel Yapahuwa Paradise, Maho.",
+      "Monday, 11 January 2027 · Poruwa Ceremony at 9:25 AM · Asliya Golden Cassandra Hotel, Dambokka, Kurunegala.",
     type: "website",
   },
 };
@@ -46,7 +46,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased bg-[#E8E0D1] text-[#463E36] selection:bg-[#A98A4A]/20 selection:text-[#463E36]">
+      <body className="antialiased bg-[#CFC0A0] text-[#2F2417] selection:bg-[#A98A4A]/25 selection:text-[#2F2417]">
         {children}
       </body>
     </html>
